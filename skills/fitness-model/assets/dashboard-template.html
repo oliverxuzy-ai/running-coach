@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+ :root{color-scheme:dark} body{margin:0;background:#0b1220;color:#e2e8f0;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+ .wrap{max-width:1040px;margin:0 auto;padding:22px} h1{font-size:20px;margin:0 0 4px}
+ .sub{color:#94a3b8;font-size:13px;margin-bottom:14px}
+ .cards{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+ .card{background:#131c2e;border:1px solid #1f2a40;border-radius:10px;padding:10px 14px;flex:1;min-width:140px}
+ .card .k{color:#94a3b8;font-size:12px}.card .v{font-size:20px;font-weight:700;margin-top:2px}
+ .card .u{color:#64748b;font-size:12px;font-weight:400}
+ .amber{color:#fbbf24}.rose{color:#fb7185}.cyan{color:#38bdf8}.green{color:#34d399}.violet{color:#a78bfa}
+ .badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;
+        background:#fb718522;color:#fb7185;border:1px solid #fb718555}
+ .chartbox{background:#0e1726;border:1px solid #1f2a40;border-radius:12px;padding:14px;margin-top:14px} canvas{max-height:360px}
+ .chartbox h2{font-size:14px;margin:0 0 8px;color:#cbd5e1;font-weight:600}
+ .legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0;font-size:12px;color:#cbd5e1}
+ .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:5px}
+ a{color:#38bdf8} .link{margin-top:10px;font-size:13px}
+ .err{display:none;background:#3b1420;border:1px solid #fb718555;color:#fecaca;border-radius:10px;padding:14px 16px;margin:14px 0}
+ .note{color:#64748b;font-size:12px;margin-top:8px}
+</style></head><body><div class="wrap">
+<h1>Training Dashboard</h1>
+<div class="sub">Recovery, weekly load, and fitness trend. Numbers are as of the generated date below.</div>
+
+<div class="err" id="errbox"></div>
+
+<div class="cards" id="cards">
+ <div class="card"><div class="k">Resting HR</div><div class="v cyan" id="sRhr">–</div></div>
+ <div class="card"><div class="k">HRV</div><div class="v green" id="sHrv">–</div></div>
+ <div class="card"><div class="k">Sleep (7-day avg)</div><div class="v violet" id="sSleep">–</div></div>
+ <div class="card"><div class="k">This week</div><div class="v amber" id="sKm">–</div></div>
+ <div class="card"><div class="k">Generated</div><div class="v" id="sGen">–<span class="badge" id="genBadge" style="display:none">STALE</span></div></div>
+</div>
+
+<div class="chartbox"><h2>Recovery — Resting HR &amp; HRV (last 30 days)</h2><canvas id="c1"></canvas></div>
+
+<div class="chartbox"><h2>Weekly volume &amp; easy-running share</h2><canvas id="c2"></canvas>
+ <div class="legend">
+  <span><i class="sw" style="background:#38bdf8"></i>Weekly km</span>
+  <span><i class="sw" style="background:#fbbf24"></i>Z1–Z2 %</span>
+  <span><i class="sw" style="background:rgba(52,211,153,.5)"></i>Easy-share target 75–85%</span></div></div>
+
+<div class="chartbox"><h2>Fitness trend</h2><canvas id="c3"></canvas>
+ <div class="legend" id="srcLegend"></div>
+ <div class="link"><a href="../model/forecast.html">full probability forecast &rarr;</a></div>
+ <div class="note">Points colored by source; watch readings are noisier than race/test-derived values.</div></div>
+
+</div>
+<script>
+const SRC_COLORS={watch:'#38bdf8',race:'#fb7185',test:'#fbbf24',vdot:'#a78bfa',ef:'#34d399'};
+const srcColor=s=>SRC_COLORS[s]||'#94a3b8';
+const AX={ticks:{color:'#94a3b8'},grid:{color:'#1b2740'}};
+
+fetch('data/dashboard-data.json')
+ .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(render)
+ .catch(err=>{
+   const e=document.getElementById('errbox');
+   e.style.display='block';
+   e.textContent='Could not load data/dashboard-data.json — '+err.message+
+     '. Regenerate the dashboard data (fitness-model → Dashboard refresh), then reload.';
+ });
+
+function render(D){
+ // ---- stat cards ----
+ const rec=D.recovery_daily||[], wk=D.weekly||[];
+ const last=rec.length?rec[rec.length-1]:null;
+ if(last){
+   document.getElementById('sRhr').innerHTML=last.rhr+' <span class="u">bpm</span>';
+   document.getElementById('sHrv').innerHTML=Math.round(last.hrv_ms)+' <span class="u">ms</span>';
+ }
+ const last7=rec.slice(-7).map(d=>d.sleep_h).filter(v=>v!=null);
+ if(last7.length){
+   const mean=last7.reduce((a,b)=>a+b,0)/last7.length;
+   document.getElementById('sSleep').innerHTML=mean.toFixed(1)+' <span class="u">h</span>';
+ }
+ if(wk.length){
+   document.getElementById('sKm').innerHTML=wk[wk.length-1].km+' <span class="u">km</span>';
+ }
+ document.getElementById('sGen').childNodes[0].nodeValue=D.generated+' ';
+ const stale=(Date.now()-new Date(D.generated))/864e5>14;
+ document.getElementById('genBadge').style.display=stale?'inline-block':'none';
+
+ // ---- Chart 1: recovery dual-axis (RHR left, HRV right) ----
+ const r30=rec.slice(-30);
+ new Chart(document.getElementById('c1'),{data:{labels:r30.map(d=>d.date),datasets:[
+   {type:'line',label:'Resting HR',data:r30.map(d=>d.rhr),yAxisID:'y',
+    borderColor:'#38bdf8',backgroundColor:'#38bdf8',borderWidth:2,pointRadius:0,tension:.25},
+   {type:'line',label:'HRV',data:r30.map(d=>d.hrv_ms),yAxisID:'y1',
+    borderColor:'#34d399',backgroundColor:'#34d399',borderWidth:2,pointRadius:0,tension:.25},
+ ]},options:{responsive:true,interaction:{mode:'index',intersect:false},
+   scales:{
+     x:{...AX,ticks:{color:'#94a3b8',maxTicksLimit:8}},
+     y:{...AX,position:'left',title:{display:true,text:'Resting HR (bpm)',color:'#38bdf8'}},
+     y1:{...AX,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'HRV (ms)',color:'#34d399'}},
+   },
+   plugins:{legend:{labels:{color:'#cbd5e1'}}}}});
+
+ // ---- Chart 2: weekly km bars + z1z2 line, with a self-drawn 75-85% target band ----
+ const bandPlugin={id:'targetBand',beforeDatasetsDraw(ch){
+   const y=ch.scales.y1; if(!y)return;
+   const{ctx,chartArea:{left,right}}=ch;
+   const top=y.getPixelForValue(85),bot=y.getPixelForValue(75);
+   ctx.save();ctx.fillStyle='rgba(52,211,153,.12)';ctx.fillRect(left,top,right-left,bot-top);
+   ctx.strokeStyle='rgba(52,211,153,.35)';ctx.setLineDash([5,4]);ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(right,top);ctx.moveTo(left,bot);ctx.lineTo(right,bot);ctx.stroke();
+   ctx.restore();
+ }};
+ new Chart(document.getElementById('c2'),{data:{labels:wk.map(w=>w.week_start),datasets:[
+   {type:'bar',label:'Weekly km',data:wk.map(w=>w.km),yAxisID:'y',
+    backgroundColor:'#38bdf855',borderColor:'#38bdf8',borderWidth:1},
+   {type:'line',label:'Z1–Z2 %',data:wk.map(w=>w.z1z2_pct),yAxisID:'y1',
+    borderColor:'#fbbf24',backgroundColor:'#fbbf24',borderWidth:2,pointRadius:3,tension:.2},
+ ]},options:{responsive:true,interaction:{mode:'index',intersect:false},
+   scales:{
+     x:{...AX,ticks:{color:'#94a3b8',maxTicksLimit:10}},
+     y:{...AX,position:'left',beginAtZero:true,title:{display:true,text:'km',color:'#38bdf8'}},
+     y1:{...AX,position:'right',min:0,max:100,grid:{drawOnChartArea:false},title:{display:true,text:'Z1–Z2 %',color:'#fbbf24'}},
+   },
+   plugins:{legend:{display:false}}},plugins:[bandPlugin]});
+
+ // ---- Chart 3: fitness trend, points colored by source ----
+ const ft=D.fitness_trend||[];
+ new Chart(document.getElementById('c3'),{type:'line',data:{labels:ft.map(p=>p.date),datasets:[
+   {label:'Fitness',data:ft.map(p=>p.value),
+    borderColor:'#475569',borderWidth:1.5,tension:.15,
+    pointRadius:5,pointHoverRadius:7,
+    pointBackgroundColor:ft.map(p=>srcColor(p.source)),
+    pointBorderColor:ft.map(p=>srcColor(p.source))},
+ ]},options:{responsive:true,
+   scales:{x:{...AX,ticks:{color:'#94a3b8',maxTicksLimit:10}},y:{...AX}},
+   plugins:{legend:{display:false},
+     tooltip:{callbacks:{afterLabel:i=>'source: '+(ft[i.dataIndex].source||'—')}}}}});
+
+ // ---- source legend for chart 3 ----
+ const seen=[...new Set(ft.map(p=>p.source).filter(Boolean))];
+ document.getElementById('srcLegend').innerHTML=seen.map(s=>
+   '<span><i class="sw" style="background:'+srcColor(s)+'"></i>'+s+'</span>').join('');
+}
+</script></body></html>
