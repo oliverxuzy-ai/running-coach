@@ -37,3 +37,14 @@ def test_merge_records_prefers_non_null_and_merges_by_date():
     merged = merge_records([a, b])
     assert merged["2026-06-01"] == {"date": "2026-06-01", "rhr": 52, "sleep_hours": 6.0}
     assert merged["2026-06-02"]["rhr"] == 54
+
+
+def test_normalize_date_slash_format(tmp_path):
+    p = _write(tmp_path, "us.csv", "date,rhr\n06/01/2026,52\n")
+    assert parse_csv(p)[0]["date"] == "2026-06-01"
+
+
+def test_normalize_date_rejects_unknown_format(tmp_path):
+    p = _write(tmp_path, "bad_date.csv", "date,rhr\n01-06-2026,52\n")
+    with pytest.raises(ValueError, match="unrecognized date"):
+        parse_csv(p)
