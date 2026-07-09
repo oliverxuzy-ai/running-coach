@@ -156,7 +156,7 @@ def _write(tmp_path, name, content):
 
 def test_parse_csv_flexible_headers(tmp_path):
     p = _write(tmp_path, "wellness.csv", """\
-        Date,Resting Heart Rate,HRV (SDNN, ms),Sleep Hours
+        Date,Resting Heart Rate,"HRV (SDNN, ms)",Sleep Hours
         2026-06-01,52,48.5,6.2
         2026-06-02,54,,7.1
     """)
@@ -690,8 +690,9 @@ def test_seeded_determinism(tmp_path):
 
 def test_no_prior_peak_means_pure_new_ground(tmp_path):
     p = _params(tmp_path, prior_peak=39.0)     # below start -> clamped to start
+    p["priors"]["p_disrupt"] = {"mean": 0.0, "sd": 0.0, "lo": 0.0, "hi": 0.0}  # disruptions off: reclaim must be exact
     r = simulate_ensemble(p)
-    assert r["stats"]["p_reclaim"] == 100.0    # already at/above effective prior peak
+    assert r["stats"]["p_reclaim"] == 100.0    # never below start without disruptions
     assert r["weekly_percentiles"]["p50"][-1] >= p["start_value"]
 
 
