@@ -48,3 +48,34 @@ def test_normalize_date_rejects_unknown_format(tmp_path):
     p = _write(tmp_path, "bad_date.csv", "date,rhr\n01-06-2026,52\n")
     with pytest.raises(ValueError, match="unrecognized date"):
         parse_csv(p)
+
+
+APPLE_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<HealthData>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" unit="count/min"
+   startDate="2026-06-01 08:00:00 -0700" endDate="2026-06-01 08:00:00 -0700" value="52"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" unit="ms"
+   startDate="2026-06-01 07:00:00 -0700" endDate="2026-06-01 07:05:00 -0700" value="44"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" unit="ms"
+   startDate="2026-06-01 22:00:00 -0700" endDate="2026-06-01 22:05:00 -0700" value="52"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis"
+   value="HKCategoryValueSleepAnalysisAsleepCore"
+   startDate="2026-06-01 02:30:00 -0700" endDate="2026-06-01 06:30:00 -0700"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis"
+   value="HKCategoryValueSleepAnalysisAsleepDeep"
+   startDate="2026-06-01 06:30:00 -0700" endDate="2026-06-01 08:45:00 -0700"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis"
+   value="HKCategoryValueSleepAnalysisInBed"
+   startDate="2026-06-01 02:00:00 -0700" endDate="2026-06-01 02:30:00 -0700"/>
+</HealthData>
+"""
+
+def test_parse_apple_health_xml(tmp_path):
+    from parse_imports import parse_apple_health_xml
+    p = _write(tmp_path, "export.xml", APPLE_XML)
+    recs = {r["date"]: r for r in parse_apple_health_xml(p)}
+    day = recs["2026-06-01"]
+    assert day["rhr"] == 52
+    assert day["hrv_ms"] == 48.0            # mean(44, 52)
+    assert day["hrv_type"] == "SDNN"
+    assert day["sleep_hours"] == 6.25       # 4h core + 2.25h deep; InBed excluded

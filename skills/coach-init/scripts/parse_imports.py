@@ -86,3 +86,46 @@ def merge_records(record_lists):
                 if k != "date" and k not in day:
                     day[k] = v
     return merged
+
+
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from datetime import datetime
+
+_APPLE_ASLEEP_PREFIX = "HKCategoryValueSleepAnalysisAsleep"
+
+
+def parse_apple_health_xml(path):
+    rhr, hrv, sleep_s = {}, defaultdict(list), defaultdict(float)
+    for _, elem in ET.iterparse(path, events=("end",)):
+        if elem.tag != "Record":
+            elem.clear()
+            continue
+        rtype = elem.get("type", "")
+        start = elem.get("startDate", "")[:10]
+        if rtype == "HKQuantityTypeIdentifierRestingHeartRate":
+            rhr[start] = int(round(float(elem.get("value"))))
+        elif rtype == "HKQuantityTypeIdentifierHeartRateVariabilitySDNN":
+            hrv[start].append(float(elem.get("value")))
+        elif rtype == "HKCategoryTypeIdentifierSleepAnalysis":
+            val = elem.get("value", "")
+            if val.startswith(_APPLE_ASLEEP_PREFIX) or val == "HKCategoryValueSleepAnalysisAsleepUnspecified":
+                fmt = "%Y-%m-%d %H:%M:%S %z"
+                t0 = datetime.strptime(elem.get("startDate"), fmt)
+                t1 = datetime.strptime(elem.get("endDate"), fmt)
+                # attribute the whole interval to the wake date
+                sleep_s[t1.strftime("%Y-%m-%d")] += (t1 - t0).total_seconds()
+        elem.clear()
+    days = set(rhr) | set(hrv) | set(sleep_s)
+    out = []
+    for d in sorted(days):
+        rec = {"date": d}
+        if d in rhr:
+            rec["rhr"] = rhr[d]
+        if d in hrv:
+            rec["hrv_ms"] = round(sum(hrv[d]) / len(hrv[d]), 2)
+            rec["hrv_type"] = "SDNN"
+        if d in sleep_s:
+            rec["sleep_hours"] = round(sleep_s[d] / 3600, 2)
+        out.append(rec)
+    return out
