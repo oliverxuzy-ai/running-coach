@@ -1,0 +1,6 @@
+{
+  "name": "running-coach",
+  "version": "0.1.0",
+  "description": "Data-driven running coach: Strava + WHOOP powered training analysis, weekly retros, plan generation, and fitness forecasting, with a cold-start onboarding flow (/coach-init).",
+  "author": { "name": "Oliver Xu" }
+}

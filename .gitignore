@@ -1,3 +1,6 @@
 dev/fixtures/
 .DS_Store
 .superpowers/
+__pycache__/
+*.pyc
+.pytest_cache/

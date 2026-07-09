@@ -1,0 +1,11 @@
+{
+  "name": "running-coach-dev",
+  "owner": { "name": "Oliver Xu" },
+  "plugins": [
+    {
+      "name": "running-coach",
+      "source": "./",
+      "description": "Data-driven running coach with cold-start onboarding."
+    }
+  ]
+}
