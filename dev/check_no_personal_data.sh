@@ -22,7 +22,7 @@ TOKENS=(
 )
 fail=0
 for tok in "${TOKENS[@]}"; do
-  hits=$(grep -rniE "$tok" "${TARGET_DIRS[@]}" 2>/dev/null)
+  hits=$(grep -rniE --exclude-dir=__pycache__ --exclude='*.pyc' "$tok" "${TARGET_DIRS[@]}" 2>/dev/null)
   if [ -n "$hits" ]; then
     echo "LEAK [$tok]:"; echo "$hits"; fail=1
   fi
