@@ -14,6 +14,8 @@ Use Strava for workout details:
 
 Interpretation guardrails:
 
+- Streams can occasionally 404 on individual activities even when the account normally returns them — fall back to laps for that activity and state what analysis was lost.
+- For weather lookups, a low-resolution `latlng` stream (a few points) is sufficient; don't pull full-resolution position data just to locate a run.
 - Lap keys can undercount interval reps (an 8-rep session showed 6 clean laps). Verify rep count and per-rep quality from the HR stream, not lap markers.
 - The `Date:` line in `get-activity-details` renders in an unreliable timezone (it showed "11:35 AM" for an 18:35 local-time run). Use lap 1 `start_date_local` from `get-activity-laps` for the real local start time.
 - Gear/shoe mileage: activity details include gear; on request (and in weekly retros when relevant), sum recent mileage per shoe, warn when a pair passes ~500-600 km, and note rotation breadth (all mileage on one pair = mild injury-risk signal).
