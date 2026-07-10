@@ -1,6 +1,32 @@
-dev/fixtures/
-.DS_Store
+# Internal agent planning and execution artifacts
 .superpowers/
+docs/superpowers/
+.gstack/
+.claude/
+.codex/
+.agents/
+
+# Personal athlete workspaces. The plugin source never contains athlete data.
+athlete/
+plan/
+record/
+model/
+CLAUDE.md
+dev/fixtures/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS and Python-generated files
+.DS_Store
 __pycache__/
 *.pyc
 .pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
