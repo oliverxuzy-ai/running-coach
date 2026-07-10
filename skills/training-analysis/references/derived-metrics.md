@@ -11,7 +11,7 @@ Conventions: speeds in m/min unless stated; "steady segment" = mainset excluding
 - Project convention: `EF = avg speed (m/min) ÷ avg HR` over the steady segment. Use GAP (grade-adjusted) speed when the route is hilly; flat local routes can use raw speed.
 - Rising EF across comparable steady runs at the same HR = improving aerobic fitness (more speed per heartbeat).
 - Only comparable like-for-like: similar duration, course, and weather. MANDATORY companion read: "did the run actually stay Z2" — Z3 drift and cool weather both inflate EF; heat deflates it. Never report an EF trend without the zone-discipline column next to it.
-- Power EF (speed ÷ watts) needs weight normalization — unavailable; do not compute.
+- Power EF (speed ÷ watts) needs weight normalization — skip unless weight and device power are verified available per `athlete/quirks.md`.
 
 ## Aerobic Decoupling (Pa:HR)
 

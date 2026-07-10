@@ -28,14 +28,14 @@ Never explain a pace or HR gap with seasonal guesses ("July is hot, March was co
 - Hourly variables: `temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,cloud_cover,direct_radiation`.
 - Always pass the athlete's local timezone (from `athlete/profile.md`) as the `timezone=` parameter so returned hours align with `start_date_local`.
 
-Template (fill LAT/LON from Step 2, TZ with the athlete's local timezone, and the DATE from Step 1; recent run → forecast endpoint, swap host to `archive-api.open-meteo.com/v1/archive` for old dates):
+Template (fill LAT/LON from Step 2, TZ with the athlete's local timezone, the DATE from Step 1, and set HOUR_START/HOUR_END to the run window from Step 1; recent run → forecast endpoint, swap host to `archive-api.open-meteo.com/v1/archive` for old dates):
 
 ```bash
 curl -s "https://api.open-meteo.com/v1/forecast?latitude=LAT&longitude=LON&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,cloud_cover,direct_radiation&timezone=TZ&start_date=DATE&end_date=DATE" | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['hourly']
 for i,t in enumerate(d['time']):
-    if 17 <= int(t[11:13]) <= 21:  # run window hours
+    if HOUR_START <= int(t[11:13]) <= HOUR_END:  # run window hours
         print(t, d['temperature_2m'][i], d['apparent_temperature'][i],
               d['relative_humidity_2m'][i], d['wind_speed_10m'][i],
               d['cloud_cover'][i], d['direct_radiation'][i])
