@@ -1,6 +1,6 @@
 ---
 name: coach-init
-description: Cold-start onboarding for the running-coach system. Use when a user wants to set up the training workspace for the first time, connect Strava/WHOOP, build their athlete profile from history, or generate their first week plan. Triggers: /coach-init, 'set up my training system', 'onboard me'.
+description: Cold-start onboarding for the running-coach system. Use when a user wants to set up the training workspace for the first time, connect Strava/WHOOP, build their athlete profile from history, or generate their first week plan. Triggers: /running-coach:coach-init, 'set up my training system', 'onboard me'.
 ---
 
 # Coach Init

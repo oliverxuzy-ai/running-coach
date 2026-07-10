@@ -1,6 +1,7 @@
 {
   "name": "running-coach-dev",
   "owner": { "name": "Oliver Xu" },
+  "description": "A local marketplace for the data-driven running coach plugin.",
   "plugins": [
     {
       "name": "running-coach",

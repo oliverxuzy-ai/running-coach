@@ -10,7 +10,7 @@ Strava + WHOOP + your notes
 daily analysis -> weekly retrospective -> next-week plan -> repeat
              ^
              |
-       /coach-init (first-time setup)
+       /running-coach:coach-init (first-time setup)
 ```
 
 The plugin contains the coaching methods, scripts, and templates. Your runs,
@@ -20,7 +20,7 @@ workspace**.
 ## What it does
 
 - Builds a first athlete profile from Strava, WHOOP, or import files with
-  `/coach-init`.
+  `/running-coach:coach-init`.
 - Analyzes completed runs using heart-rate zones, workout structure, recovery,
   weather, and training load.
 - Writes a weekly execution retrospective, then generates the next week's
@@ -57,7 +57,7 @@ commands above match the installed Claude Code CLI's `plugin marketplace add`
 and `plugin install` syntax.
 
 Start a new Claude Code session after installing. Confirm that the command is
-available by typing `/coach-init` in that session.
+available by typing `/running-coach:coach-init` in that session.
 
 ## Connect Strava
 
@@ -124,7 +124,7 @@ claude
 Inside Claude Code, run:
 
 ```text
-/coach-init
+/running-coach:coach-init
 ```
 
 The onboarding flow first checks Strava, then optionally WHOOP. It creates
@@ -215,4 +215,5 @@ From the plugin repository:
 python3 -m pytest skills -v
 ./dev/check_no_personal_data.sh
 claude plugin validate .
+bash dev/check_plugin_command_namespace.sh
 ```
