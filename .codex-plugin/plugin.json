@@ -1,0 +1,38 @@
+{
+  "name": "running-coach",
+  "version": "0.2.0",
+  "description": "Evidence-led running coach with selectable Garmin, Strava, and WHOOP data providers, training analysis, weekly retros, plan generation, and fitness forecasting.",
+  "author": {
+    "name": "Oliver Xu",
+    "url": "https://github.com/oliverxuzy-ai"
+  },
+  "homepage": "https://github.com/oliverxuzy-ai/running-coach",
+  "repository": "https://github.com/oliverxuzy-ai/running-coach",
+  "keywords": [
+    "running",
+    "coaching",
+    "garmin",
+    "strava",
+    "whoop",
+    "fitness"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Running Coach",
+    "shortDescription": "Evidence-led coaching from your connected running data",
+    "longDescription": "Analyze runs and recovery, review completed weeks, generate the next training plan, and maintain a fitness forecast using the Garmin, Strava, and WHOOP providers each athlete chooses to connect.",
+    "developerName": "Oliver Xu",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/oliverxuzy-ai/running-coach",
+    "defaultPrompt": [
+      "Set up my running coach with the providers I have connected.",
+      "Analyze my latest run and recovery.",
+      "Review this week and plan the next one."
+    ]
+  }
+}

@@ -22,7 +22,7 @@ One-unit rule: pick ONE load unit per analysis and state it. Options below; sRPE
 
 ## CTL / ATL / TSB (Performance Management)
 
-- Daily EWMA of the chosen daily load: `today = load × (2/(N+1)) + yesterday × (1 − 2/(N+1))`; CTL N=42, ATL N=7 (a 5-day ATL may fit a younger athlete — calibrate against how Whoop recovery actually tracks). TSB = CTL_yesterday − ATL_yesterday.
+- Daily EWMA of the chosen daily load: `today = load × (2/(N+1)) + yesterday × (1 − 2/(N+1))`; CTL N=42, ATL N=7 (a 5-day ATL may fit a younger athlete — calibrate against how the selected recovery series actually tracks). TSB = CTL_yesterday − ATL_yesterday.
 - Guardrail: CTL ramp ≤~5-7 points/week. Interpretation: TSB strongly negative = deep fatigue; mildly negative = productive training; positive = fresh (taper territory).
 - Needs ~6+ weeks of history to mean anything; say so when the window is short.
 

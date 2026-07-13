@@ -83,8 +83,9 @@ generator.
 ## Dashboard refresh
 
 Build `dashboard/data/dashboard-data.json` per the contract (keys: `generated`,
-`athlete`, `recovery_daily`, `weekly`, `fitness_trend`) from Strava + WHOOP data and
-workspace files. If `dashboard/index.html` is absent, copy `assets/dashboard-template.html`
+`athlete`, `recovery_daily`, `weekly`, `fitness_trend`) from normalized activities supplied by the selected activity primary,
+the selected recovery-primary series, and workspace files through `data-access`. If
+`dashboard/index.html` is absent, copy `assets/dashboard-template.html`
 to it (the template fetches the JSON at runtime; the HTML never changes per athlete).
 
 Staleness rule: when the dashboard comes up, check `generated`. If it is more than 14
