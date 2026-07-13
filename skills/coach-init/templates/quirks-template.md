@@ -3,7 +3,10 @@
 > Append-only; each entry: date · pattern · evidence · how to apply.
 
 ## Data availability (account capability probe, {DATE})
-- Strava streams verified: {cadence: yes/no · device power: yes/no · latlng: yes/no}
+- Provider routing: {enabled providers · sole activity primary or import/manual · recovery primary or subjective-only}
+- Verified activity detail: {laps · HR stream · pace stream · power stream · location · gear, with provider names}
+- Verified recovery detail: {RHR · HRV metric/provider · sleep, or unavailable}
+- Machine-readable source of truth: `athlete/data-sources.json`
 
 ## Entries
 - (none yet)

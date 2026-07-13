@@ -1,0 +1,4 @@
+interface:
+  display_name: "Running Data Access"
+  short_description: "Route Garmin, Strava, and WHOOP data safely"
+  default_prompt: "Use $running-coach:data-access to discover my connected training providers and build canonical activity and recovery records."

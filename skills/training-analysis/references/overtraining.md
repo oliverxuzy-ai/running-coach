@@ -6,12 +6,12 @@ Current values live in the workspace file `athlete/profile.md`; treat every numb
 
 This is the single authoritative go/no-go model. Weekly-plan gate tables and `plan/README.md` must reference or restate THIS rule; when any document disagrees, this file wins. Run the gate only when the user asks for a pre-training readiness read (e.g. "check today's recovery") AND today's planned session has not been run yet — never proactively, never on a schedule. If today's training already happened, do a normal recovery analysis instead of a gate verdict.
 
-All inputs are judged against the athlete's own rolling baseline — never absolute cross-device numbers (Whoop RMSSD and Apple SDNN never mix; see `data-sources.md`).
+All inputs are judged against one selected recovery provider's own rolling baseline — never absolute cross-device numbers or a spliced Garmin/WHOOP series (see `data-sources.md`).
 
 Inputs:
 
-1. RHR (Whoop overnight) vs its ~30-day rolling baseline (per `athlete/profile.md`; re-fetch per the re-baseline rule in `heart-rate-zones.md`).
-2. HRV (Whoop RMSSD): 7-day rolling mean vs normal band = 30-60-day mean ± 0.5 × day-to-day CV (fallback: ± 0.75 × SD of the available window). A single day is noise; the band is the signal.
+1. The selected recovery primary's consistent provider-native daily RHR metric vs its ~30-day rolling baseline (per `athlete/profile.md`; re-fetch the same metric path per the re-baseline rule in `heart-rate-zones.md`).
+2. Provider-native HRV from that same recovery primary: 7-day rolling mean vs normal band = 30-60-day mean ± 0.5 × day-to-day CV (fallback: ± 0.75 × SD of the available window). A single day is noise; the band is the signal.
 3. Sleep: last night vs 7-day mean; 7-day mean itself. (Consistency % is weekly context — it feeds the Weekly Structural Checks below, not the daily verdict.)
 4. Subjective 15-second check (Hooper-style): sleep quality, fatigue, muscle soreness, stress — each 1-7 (1 = very good). Ask the user; do not skip. Subjective markers move earlier than HR/HRV.
 5. Niggles: any localized pain (see Niggle Rules below).
@@ -28,7 +28,7 @@ Interpretation rules:
 
 - A single low-HRV morning = watch, not abort.
 - An abnormally HIGH HRV outside the band is also amber-for-review (parasympathetic saturation / rebound in trained athletes) — not an automatic green light to smash.
-- Never gate on the Whoop Recovery % composite; it is a secondary glance. Decide on raw RMSSD / RHR / sleep vs their own baselines.
+- Never gate on WHOOP Recovery %, Garmin Training Readiness, or another proprietary composite; it is a secondary glance. Decide on raw provider-native HRV / RHR / sleep vs their own baselines.
 - Never stack more than 2 consecutive hard days. Two consecutive red mornings → full rest or Z1 walk regardless of what the plan says.
 - Fever or systemic illness symptoms: rest. No gating arithmetic.
 - Short history: when device history is shorter than a stated window, use all available data (minimum ~14 days) and say which window was actually used — never pretend the full window exists.
@@ -67,7 +67,7 @@ Run these in every weekly retro (methods in `training-load.md`):
 ## Autonomic Trend Methods
 
 - HRR (1-min post-exercise HR drop, "HR Recovery" column): higher = better parasympathetic reactivation; read as a multi-week trend, never single values. Caution: two differently-defined HR-recovery series can coexist (per-session raw values vs a smoothed/transcribed series); when it is unresolved whether they are the same metric, never mix them in one trend.
-- RHR baseline: Whoop ~30-day rolling mean is the working baseline; Apple RHR may cross-check when values align.
+- RHR baseline: the selected recovery primary's ~30-day rolling mean is the working baseline; another device may cross-check when values align but cannot fill the series silently.
 
 ## Load-Planning Discipline
 

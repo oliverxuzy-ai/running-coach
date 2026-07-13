@@ -1,12 +1,12 @@
 {
   "name": "running-coach-dev",
   "owner": { "name": "Oliver Xu" },
-  "description": "A local marketplace for the data-driven running coach plugin.",
+  "description": "A local marketplace for the Claude Code and Codex running coach plugin.",
   "plugins": [
     {
       "name": "running-coach",
       "source": "./",
-      "description": "Data-driven running coach with cold-start onboarding."
+      "description": "Evidence-led running coach with selectable Garmin, Strava, and WHOOP providers."
     }
   ]
 }

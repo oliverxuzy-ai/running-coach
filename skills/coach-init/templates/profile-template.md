@@ -22,7 +22,7 @@
 - Threshold pace anchor: {pace} ({source session/race}, PROVISIONAL until first calibrated threshold session)
 - Current anchor location rule: newest completed week's retro checklist overrides this line.
 
-## Current Capacity (12-week Strava window ending {DATE})
+## Current Capacity (12-week canonical activity window ending {DATE})
 - Weekly volume: {N} km (range {a}-{b})   · Runs/week: {N}   · Longest recent run: {N} km
 - Intensity tolerance: {evidence: recent interval/tempo sessions or "none — Z2-only start"}
 
@@ -37,7 +37,7 @@
 - Active caps: {e.g. "long run ≤ {N} km until a retro clears it" | none}
 
 ## Sleep & Lifestyle
-- Chronotype: {…}   · Typical sleep: {window, mean hours}   · Recovery device history starts: {DATE}
+- Chronotype: {…}   · Typical sleep: {window, mean hours}   · Recovery primary/history starts: {provider, DATE | none}
 
 ## Warning Signature
 - {seeded from history scan | "none yet — default signature in training-analysis/references/overtraining.md applies"}

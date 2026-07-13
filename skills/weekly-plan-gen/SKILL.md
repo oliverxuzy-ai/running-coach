@@ -9,9 +9,9 @@ Generate the next `plan/week-*.md` in the house template from the latest retro. 
 
 ## Inputs (read all before drafting)
 
-1. Read `athlete/profile.md` and `athlete/quirks.md` first. Take language and timezone from the profile; read its Schedule Constraints, Injury & Safety Caps, Current Capacity, and Goals. Resolve dates in the profile's timezone; produce user-facing output in the profile's language.
+1. Read `athlete/profile.md`, `athlete/quirks.md`, and `athlete/data-sources.json` first. If the profile exists but `data-sources.json` does not, invoke `coach-init` in infra migration mode to add provider state without changing the profile or coaching values, then resume. Take language and timezone from the profile; read its Schedule Constraints, Injury & Safety Caps, Current Capacity, and Goals. Resolve dates in the profile's timezone; produce user-facing output in the profile's language.
 2. Latest retro in `record/plan-execution/` and the outgoing plan's post-execution review checklist — especially the carry-forward block and the CURRENT threshold pace anchor (never a remembered one).
-3. Recovery trend: the week's Whoop data (RHR/HRV vs baseline) and `record/niggle-log.md`.
+3. Recovery trend: the selected recovery primary's continuous RHR/HRV series vs its own baseline, plus `record/niggle-log.md`. Do not splice Garmin and WHOOP days.
 4. Position in the cycle: which week number, and whether a deload is due (declared in prior plan headers, e.g. "next week = Week 8 deload" — honor such declarations).
 5. Calendar: the upcoming test/race (the profile's target race). If it is ≤~2 weeks away, generate the taper/test week per `training-analysis/references/race-prediction.md` instead of a normal week.
 
@@ -57,5 +57,5 @@ When invoked right after coach-init (no retro exists), build Week 1 from the pro
 ## After Writing
 
 1. Sanity-check the draft against every constraint above and in `references/training-rules.md` (day assignments, totals math, gate numbers vs current baseline, active caps).
-2. **After writing (extension point):** if the workspace CLAUDE.md declares a task-manager sync skill, invoke it now; v1 ships none — the plan file is the only source of truth.
+2. **After writing (extension point):** if the active workspace instruction file (`CLAUDE.md` or `AGENTS.md`) declares a task-manager sync skill, invoke it now; v1 ships none — the plan file is the only source of truth.
 3. Report what was created, the volume step, and any assumptions the user should confirm.

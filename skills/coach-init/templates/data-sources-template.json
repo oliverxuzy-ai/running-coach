@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "probed_at": null,
+  "providers": {
+    "garmin": {
+      "state": "unavailable",
+      "history_start": null,
+      "concurrency": "parallel",
+      "capabilities": {
+        "identity.read": "missing",
+        "activity.list": "missing",
+        "activity.summary": "missing",
+        "activity.laps": "missing",
+        "activity.streams.hr": "missing",
+        "activity.streams.pace": "missing",
+        "activity.streams.power": "missing",
+        "activity.location": "missing",
+        "activity.weather": "missing",
+        "activity.gear": "missing",
+        "recovery.rhr": "missing",
+        "recovery.hrv": "missing",
+        "recovery.sleep": "missing",
+        "fitness.vo2max": "missing",
+        "fitness.lactate_threshold": "missing"
+      }
+    },
+    "strava": {
+      "state": "unavailable",
+      "history_start": null,
+      "concurrency": "parallel",
+      "capabilities": {
+        "identity.read": "missing",
+        "activity.list": "missing",
+        "activity.summary": "missing",
+        "activity.laps": "missing",
+        "activity.streams.hr": "missing",
+        "activity.streams.pace": "missing",
+        "activity.streams.power": "missing",
+        "activity.location": "missing",
+        "activity.weather": "missing",
+        "activity.gear": "missing",
+        "recovery.rhr": "missing",
+        "recovery.hrv": "missing",
+        "recovery.sleep": "missing",
+        "fitness.vo2max": "missing",
+        "fitness.lactate_threshold": "missing"
+      }
+    },
+    "whoop": {
+      "state": "unavailable",
+      "history_start": null,
+      "concurrency": "serial",
+      "capabilities": {
+        "identity.read": "missing",
+        "activity.list": "missing",
+        "activity.summary": "missing",
+        "activity.laps": "missing",
+        "activity.streams.hr": "missing",
+        "activity.streams.pace": "missing",
+        "activity.streams.power": "missing",
+        "activity.location": "missing",
+        "activity.weather": "missing",
+        "activity.gear": "missing",
+        "recovery.rhr": "missing",
+        "recovery.hrv": "missing",
+        "recovery.sleep": "missing",
+        "fitness.vo2max": "missing",
+        "fitness.lactate_threshold": "missing"
+      }
+    }
+  },
+  "routing": {
+    "enabled_providers": [],
+    "activity_primary": null,
+    "activity_discovery": [],
+    "recovery_primary": null,
+    "recovery_metric_definitions": {
+      "rhr": null,
+      "hrv": null,
+      "sleep": null
+    },
+    "recovery_fallback": null
+  }
+}

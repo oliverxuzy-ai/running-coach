@@ -1,96 +1,101 @@
 # End-to-End Verification
 
-Status: **PARTIAL**. Source, install, privacy, and command-registration checks
-have passed. The live Strava/WHOOP replay, real cold start, and real-file import
-test remain intentionally open until a Claude Code session with available quota
-can run them.
+Status: **PARTIAL**. Static contracts, deterministic single-primary Garmin/Strava
+tests, privacy checks, both plugin formats, and isolated installs pass.
+Live-account replay and a real cold start remain open because this repository
+deliberately contains no athlete account or export data. WHOOP-specific local
+installation and acceptance are deferred at the user's request.
 
-This log never records athlete data, OAuth secrets, tokens, or copied training
-history. Record only aggregate pass/fail results here.
+This log never records athlete data, OAuth secrets, tokens, provider response
+bodies, or copied training history. Record only aggregate pass/fail results.
 
 ## Completed checks
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Marketplace manifest | PASS | `claude plugin validate .` completed without warnings after adding the marketplace description. |
-| Local marketplace installation | PASS | `claude plugin marketplace add <repo>` and `claude plugin install running-coach@running-coach-dev` installed version 0.1.0 at user scope. |
-| Installed-update path | PASS | `claude plugin update running-coach@running-coach-dev` updated the installed plugin from 0.1.0 to 0.1.1. `claude plugin details` reports the updated version and namespaced onboarding command. |
-| Command namespace | PASS | A fresh non-interactive invocation rejected `/coach-init` as unknown. Claude Code's local plugin documentation requires plugin commands to use `/<plugin-name>:<command>`. User-facing docs, manifest, and skill frontmatter now consistently use `/running-coach:coach-init`; `bash dev/check_plugin_command_namespace.sh` enforces this. |
-| Unit and script tests | PASS | `python -m pytest skills -q` completed with 16 passing tests. |
-| Personal-data leakage guard | PASS | `./dev/check_no_personal_data.sh` completed successfully. |
-| Diff hygiene | PASS | `git diff --check` completed successfully before the associated commits. |
+| Claude manifest | PASS | `claude plugin validate .` passes for version 0.2.0. |
+| Codex manifest | PASS | The Codex plugin validator accepts `.codex-plugin/plugin.json`; `dev/check_cross_host_compat.sh` also verifies aligned host manifests, all six shared skills, the workspace templates, Garmin allowlist parity, single-primary normalizer contracts, and pinned MCP packages. |
+| Claude isolated install | PASS | `dev/smoke_test_claude_plugin.sh` uses temporary host roots, installs version 0.2.0, and verifies the namespaced command plus all six cached skills. |
+| Codex isolated install | PASS | `dev/smoke_test_codex_plugin.sh` installed and listed the plugin under a temporary `CODEX_HOME`; the normal user configuration was untouched. Re-running the helper was idempotent. |
+| Command/skill namespace | PASS | `dev/check_plugin_command_namespace.sh` verifies Claude `/running-coach:coach-init` and Codex `$running-coach:coach-init`, and rejects the unnamespaced Claude command. |
+| Installer dry runs | PASS | Claude/Codex × Garmin/Strava/WHOOP plans render; WHOOP secrets are redacted; a missing WHOOP credential fails before plugin mutation; an existing same-name Garmin entry is preserved. |
+| Installer isolated harness | PASS | `dev/test_installer.sh` runs 58 assertions with mock Claude/Codex CLIs and temporary config roots. It covers Garmin/Strava selection, exact commands and pins, Python/host feature preflight, user-scope reuse, disabled/broken/wrong-scope entries, auth failure, and dry-run isolation without reading or changing normal user configuration. |
+| Existing local Garmin reuse | PASS | The installed Garmin auth verifier reports valid tokens; Claude reports the existing `garmin` MCP Connected, Codex reports it enabled, and both `--skip-plugin` installer paths reuse it without changing configuration or fetching athlete data. |
+| Shared skill validation | PASS | The Codex skill validator accepts all six shared skills, including the data-access agent metadata. |
+| Provider state contract | PASS | `validate_state.py` has 73 tests for typed snapshots plus previous-state transitions, enabled-provider consent, a required sole Garmin-or-Strava primary whenever activity access is usable, explicit authorization for primary changes, retained activity/recovery choices and recovery definitions through outages, candidate/previous path-alias rejection, zero-or-one discovery routing, timestamps, malformed values, and scrubbed failures. |
+| Primary activity normalizer | PASS | `normalize_primary_activities.py` has 46 tests for binding the CLI to validated workspace state, rejecting outage or mismatched providers, deterministic provider-scoped UUID5 IDs, capability provenance, coherent Garmin/Strava timestamps and DST, malformed input, atomic output, hard-link/case-alias overwrite protection, scrubbed I/O failures, and rejection of legacy cross-provider fields. |
+| Legacy workspace migration | PASS | `migrate_workspace.py` has 10 tests proving profiles/plans/quirks/provider state and any legacy cache are never overwritten, including concurrent file creation, while missing host twins/state are added or previewed. |
+| Unit and script tests | PASS | The declared development environment completed `python -m pytest skills -v` with 145 passing tests. |
+| Personal-data leakage guard | PASS | `dev/check_no_personal_data.sh` passes. |
+| Diff hygiene | PASS | `git diff --check` passes. |
 
-## Verification blocked by Claude Code session quota
+## Live checks still required
 
-The local Claude Code CLI reported that its session quota resets at 20:50 PDT.
-No MCP query or athlete workspace write was made after that response. Run the
-following in a **fresh Claude Code session** after the quota is available.
+Run these only in an athlete-owned workspace with explicit permission. Do not
+copy provider payloads or computed athlete values into this log.
 
-### 1. Command and MCP smoke test
+### 1. Provider capability smoke test
 
-```text
-/running-coach:coach-init /private/tmp/rc-install-probe
-```
+With Garmin and Strava both registered, start a fresh Claude Code or Codex
+session and run onboarding through Phase 1 only. Confirm that:
 
-Stop after Phase 1. Confirm that the command and `coach-init` skill load, that
-the Strava connection probe succeeds, and that one WHOOP probe succeeds. Make
-WHOOP calls serially. Do not create a profile or plan in this smoke test.
+- discovery does not depend on the MCP server alias or host-added tool prefix;
+- a real read-only probe distinguishes `verified` from merely `advertised`;
+- the user chooses exactly one activity primary;
+- the non-primary provider is not queried for activities;
+- an unavailable primary retains the user's choice, clears discovery, and does
+  not fall back to another healthy provider; and
+- a candidate that changes either primary fails previous-state validation
+  without the matching explicit authorization flag.
 
-Expected: no missing-file error, `/running-coach:coach-init` resolves, Strava
-is reachable, and WHOOP reports either connected or the documented degraded
-mode.
+WHOOP capability/serialization acceptance is intentionally deferred; do not
+install or authenticate it as part of the current sign-off.
 
-### 2. Golden replay
+### 2. Single-primary activity replay
 
-In `/private/tmp/rc-golden`, create an athlete workspace profile from the
-source training workspace, not from plugin files. Then use the installed
-`training-analysis` and `weekly-retro` skills against the selected historical
-week's live Strava/WHOOP data.
+With an athlete who has a Garmin-recorded run also visible in Strava, select
+Garmin as activity primary and confirm only Garmin activity tools are called,
+the state-bound normalizer accepts only Garmin records, keeps Garmin
+field/capability provenance, produces the same UUID5 on repeated runs, and
+creates no activity index. Repeat with Strava selected and confirm Garmin
+activity tools are not called. Mark the selected primary unavailable and
+confirm normalization refuses the outage state rather than accepting records.
 
-Record a comparison table here for EF, decoupling, dwell seconds,
-monotony/strain, both 80/20 calibrations, and each day's completion state.
-Any material conclusion difference is a porting bug and must be fixed before
-this row can pass.
+### 3. Recovery-primary cold start
 
-### 3. Real cold start
-
-In `/private/tmp/rc-coldstart`, run:
-
-```text
-/running-coach:coach-init /private/tmp/rc-coldstart
-```
-
-Complete the required athlete interview. Compare the resulting profile with the
-source workspace only inside the temporary workspace. Record only pass/fail
-tolerances here: resting HR within one beat, observed max HR, Z2 cap within one
-beat, a threshold anchor near the current calibration, and Week 1 volume with
-no step-up from observed volume.
+Complete one cold start with Garmin recovery. Confirm Garmin daily RHR comes from
+`allMetrics.metricsMap.WELLNESS_RESTING_HEART_RATE[0].value` and nightly HRV
+from the MCP's `last_night_avg_hrv_ms`; a missing nightly value is not replaced
+by `weekly_avg_hrv_ms` or another device; and switching primary requires a new
+baseline. Verify Week 1 volume remains observed volume with no step-up. WHOOP
+recovery-primary acceptance remains a later, separate check.
 
 ### 4. Real import channel
 
-No FIT, CSV, or Apple Health `export.xml` fixture was available in the checked
-side-project directories. Obtain one real export with permission, place it in
-`dev/fixtures/` temporarily, then run:
+With permission, place a real FIT, CSV, or Apple Health `export.xml` in a
+temporary ignored `dev/fixtures/` directory, then run:
 
 ```bash
-python3 skills/coach-init/scripts/parse_imports.py dev/fixtures/<file> -o /private/tmp/baseline-history.json
-python3 -m json.tool /private/tmp/baseline-history.json | head -40
+python3 skills/coach-init/scripts/parse_imports.py dev/fixtures/<file> \
+  -o /private/tmp/baseline-history.json
+python3 -m json.tool /private/tmp/baseline-history.json
 ```
 
-Record only whether the JSON is valid, the fields are plausible, and any
-short-history warning appears. Do not commit the source export or the generated
-baseline file. Remove both after recording the result.
+Record only whether JSON is valid, fields are plausible, and short-history
+warnings behave correctly. Remove the source and generated file afterward.
 
 ## Completion gate
 
-Mark this document **PASS** only after all four live checks above pass, then
-run:
+Mark this document **PASS** only after all four live checks pass, then run:
 
 ```bash
-python -m pytest skills -v
+python3 -m pytest skills -v
 ./dev/check_no_personal_data.sh
-git status --porcelain
+./dev/check_plugin_command_namespace.sh
+./dev/check_cross_host_compat.sh
+./dev/test_installer.sh
+./dev/smoke_test_claude_plugin.sh
+./dev/smoke_test_codex_plugin.sh
+claude plugin validate .
+git diff --check
 ```
-
-The worktree must be clean apart from this verification log before its final
-verification commit.

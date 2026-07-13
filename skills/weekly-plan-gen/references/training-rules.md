@@ -41,6 +41,6 @@ Intensity distribution: 75/25–85/15 time-in-zone is the acceptable band; base/
 
 ## After Plan Changes
 
-- If a weekly plan is created, moved, downgraded, or edited, and the workspace CLAUDE.md declares a task-manager sync skill, invoke it (upsert semantics — it reconciles, so re-runs are safe). v1 ships none — the plan file is the only source of truth.
+- If a weekly plan is created, moved, downgraded, or edited, and the active workspace instruction file (`CLAUDE.md` or `AGENTS.md`) declares a task-manager sync skill, invoke it (upsert semantics — it reconciles, so re-runs are safe). v1 ships none — the plan file is the only source of truth.
 - Generate new weeks with the `weekly-plan-gen` skill from the latest `weekly-retro` output.
 - Sync is agent behavior, not a file watcher; manual edits by the user do not automatically propagate.
