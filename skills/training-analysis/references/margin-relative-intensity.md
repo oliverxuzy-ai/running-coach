@@ -1,11 +1,11 @@
 # Margin / Relative Intensity (LSD And Weekly Reviews Only)
 
-Current values live in the workspace file `athlete/profile.md`; treat every number there as a dated snapshot and check its effective date.
+Heart-rate and capacity context live in `athlete/profile.md`; numerical hard-session pace prescriptions live in `athlete/pace-state.json`. Treat profile, plan, and retro values as dated snapshots.
 
 Compute this read only when analyzing an LSD or compiling a weekly review. Daily easy-run and single-interval reports stay on zone discipline (HR caps, drift) and skip it. Outdoor GPS runs only — treadmill pace is not trustworthy.
 
 - Relative intensity = steady-segment cruise speed ÷ current threshold speed (speeds in m/s, or inverted pace ratio). Use the steady cruise segment, not the whole-run average.
-- Threshold speed: fetch the current pace anchor from the newest completed week's retro checklist at analysis time (see Threshold Anchors in `heart-rate-zones.md`). Do not use a remembered value.
+- Threshold speed: fetch the matching active validated threshold prescription for the run's surface from `athlete/pace-state.json` at analysis time (see Threshold Anchors in `heart-rate-zones.md`). If none exists, omit the numerical relative-intensity calculation; do not substitute a provisional candidate, another surface, or a remembered snapshot.
 - Bands:
   - ≤ ~78%: stable Z2 cruise band — low steady HR, minimal drift.
   - ~80–85%: grey zone — sustainable but accumulating; expect visible HR drift and decoupling over 60–90 min.

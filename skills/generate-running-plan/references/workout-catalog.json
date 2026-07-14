@@ -1,0 +1,2948 @@
+{
+  "schema_version": "running-workout-library.v2",
+  "privacy_class": "anonymous_static_reference",
+  "units": {
+    "distance": "m",
+    "recovery_duration": "s",
+    "pace_calculation": "s_per_km",
+    "effort": "cr10"
+  },
+  "template_count": 31,
+  "alias_count": 1,
+  "pace_code_reference": "pace-rules.md",
+  "pace_codes": [
+    "CONVERSATIONAL",
+    "RECOVERY",
+    "FLOAT_ACTIVE_RECOVERY",
+    "STEADY_LONG",
+    "HMP_CURRENT",
+    "ON_OFF_OFF",
+    "ON_OFF_ON",
+    "PROGRESSIVE_MID",
+    "TEMPO_LONG",
+    "TEMPO_CONTROLLED",
+    "THRESHOLD",
+    "TEMPO_FAST_SHORT",
+    "INTERVAL_LONG",
+    "INTERVAL_1K_SHORT",
+    "INTERVAL_800",
+    "REP_400_AFTER_LONG",
+    "REP_400_STANDARD",
+    "REP_600_FAST",
+    "REP_400_HIGH_VOLUME",
+    "PYRAMID_400",
+    "REP_200_FAST",
+    "REP_200_HIGH_VOLUME",
+    "INTERVAL_800_HIGH_VOLUME",
+    "STRIDE_RELAXED",
+    "TT_5K"
+  ],
+  "selection_defaults": {
+    "allow_candidates": false,
+    "allow_advanced_without_history": false
+  },
+  "disclaimer": "Optional product templates; exact structures are not universally optimal.",
+  "templates": [
+    {
+      "id": "1km-repeats-11km",
+      "name": "1km Repeats",
+      "variant": "11km",
+      "category": "interval_repeats",
+      "role": "hard_session",
+      "dose_family": "long_interval",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 11000,
+        "expected_structured_m": 7000,
+        "expected_quality_m": 7000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 7,
+          "body": [
+            {
+              "type": "run",
+              "label": "1km repetition",
+              "distance_m": 1000,
+              "pace_code": "INTERVAL_LONG",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "1km repetitions",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "400m-repeats-10-8km",
+      "name": "400m Repeats",
+      "variant": "10.8km",
+      "category": "interval_repeats",
+      "role": "hard_session",
+      "dose_family": "short_repetition",
+      "difficulty": "high_volume",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "group_or_repeat_count",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 10800,
+        "expected_structured_m": 4800,
+        "expected_quality_m": 4800,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 4000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 60,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "repeat",
+              "count": 6,
+              "body": [
+                {
+                  "type": "run",
+                  "label": "400m repetition",
+                  "distance_m": 400,
+                  "pace_code": "REP_400_STANDARD",
+                  "distance_class": "quality"
+                }
+              ],
+              "label": "six 400m repetitions",
+              "between_repeats": {
+                "type": "recovery",
+                "mode": "walk",
+                "duration_s": 60,
+                "counts_toward_distance": false
+              }
+            }
+          ],
+          "label": "two groups",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "400m-repeats-9km",
+      "name": "400m Repeats",
+      "variant": "9km",
+      "category": "interval_repeats",
+      "role": "hard_session",
+      "dose_family": "short_repetition",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 9000,
+        "expected_structured_m": 4000,
+        "expected_quality_m": 4000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 10,
+          "body": [
+            {
+              "type": "run",
+              "label": "400m repetition",
+              "distance_m": 400,
+              "pace_code": "REP_400_STANDARD",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "400m repetitions",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "400s-into-200s-12-2km",
+      "name": "400s into 200s",
+      "variant": "12.2km",
+      "category": "interval_ladder",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_by_block",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 12200,
+        "expected_structured_m": 7200,
+        "expected_quality_m": 7200,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 12,
+          "body": [
+            {
+              "type": "run",
+              "label": "400m repetition",
+              "distance_m": 400,
+              "pace_code": "REP_400_HIGH_VOLUME",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "400m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 12,
+          "body": [
+            {
+              "type": "run",
+              "label": "200m repetition",
+              "distance_m": 200,
+              "pace_code": "REP_200_HIGH_VOLUME",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "200m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "5km-time-trial-7km",
+      "name": "5km Time Trial",
+      "variant": "7km",
+      "category": "assessment_time_trial",
+      "role": "assessment",
+      "dose_family": "assessment",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "assessment",
+        "deload"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "do_not_scale_test_distance",
+      "preferred_numeric_anchors": [
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 7000,
+        "expected_structured_m": 5000,
+        "expected_quality_m": 5000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 1500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 180,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "5K time trial",
+          "distance_m": 5000,
+          "pace_code": "TT_5K",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 180,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "800m-into-400m-intervals-7km",
+      "name": "800m into 400m Intervals",
+      "variant": "7km",
+      "category": "interval_ladder",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "standard",
+      "phase_fit": [
+        "deload",
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_by_block",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 7000,
+        "expected_structured_m": 4400,
+        "expected_quality_m": 4400,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 1600,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 3,
+          "body": [
+            {
+              "type": "run",
+              "label": "800m repetition",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "800m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          },
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 5,
+          "body": [
+            {
+              "type": "run",
+              "label": "400m repetition",
+              "distance_m": 400,
+              "pace_code": "REP_400_STANDARD",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "400m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "800m-repeats-10-2km",
+      "name": "800m Repeats",
+      "variant": "10.2km",
+      "category": "interval_repeats",
+      "role": "hard_session",
+      "dose_family": "long_interval",
+      "difficulty": "high_volume",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 10200,
+        "expected_structured_m": 7200,
+        "expected_quality_m": 7200,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 1500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 9,
+          "body": [
+            {
+              "type": "run",
+              "label": "800m repetition",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800_HIGH_VOLUME",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "800m repetitions",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "block-long-run-18km",
+      "name": "Block Long Run",
+      "variant": "18km",
+      "category": "long_run_blocks",
+      "role": "structured_long_run",
+      "dose_family": "structured_long_run",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "proportional_blocks",
+      "preferred_numeric_anchors": [
+        "pace_hm",
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": false,
+      "additional_quality_stimulus": true,
+      "distance": {
+        "expected_total_m": 18000,
+        "expected_structured_m": 8000,
+        "expected_quality_m": 0,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 5000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Steady block",
+          "distance_m": 4000,
+          "pace_code": "STEADY_LONG",
+          "distance_class": "structured_non_quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 5000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Steady block",
+          "distance_m": 4000,
+          "pace_code": "STEADY_LONG",
+          "distance_class": "structured_non_quality"
+        }
+      ]
+    },
+    {
+      "id": "broken-miles-8km",
+      "name": "Broken Miles",
+      "variant": "8km",
+      "category": "interval_combo",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "whole_set_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 8000,
+        "expected_structured_m": 3200,
+        "expected_quality_m": 3200,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "sequence",
+              "body": [
+                {
+                  "type": "run",
+                  "label": "1.2km repetition",
+                  "distance_m": 1200,
+                  "pace_code": "INTERVAL_LONG",
+                  "distance_class": "quality"
+                },
+                {
+                  "type": "recovery",
+                  "mode": "walk",
+                  "duration_s": 120,
+                  "counts_toward_distance": false
+                },
+                {
+                  "type": "run",
+                  "label": "400m repetition",
+                  "distance_m": 400,
+                  "pace_code": "REP_400_AFTER_LONG",
+                  "distance_class": "quality"
+                }
+              ]
+            }
+          ],
+          "label": "Broken-mile pairs",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1800,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "drop-set-12km",
+      "name": "Drop Set",
+      "variant": "12km",
+      "category": "interval_drop_set",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "paired_repeats_by_distance",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 12000,
+        "expected_structured_m": 6000,
+        "expected_quality_m": 6000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "1km repetition",
+              "distance_m": 1000,
+              "pace_code": "INTERVAL_1K_SHORT",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "1km layer",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "800m repetition",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "800m layer",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "600m repetition",
+              "distance_m": 600,
+              "pace_code": "REP_600_FAST",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "600m layer",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "400m repetition",
+              "distance_m": 400,
+              "pace_code": "REP_400_STANDARD",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "400m layer",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "200m repetition",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "200m layer",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "fast-8-4-2s-10km",
+      "name": "Fast 8-4-2s",
+      "variant": "10km",
+      "category": "interval_ladder",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_by_block",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 10000,
+        "expected_structured_m": 5000,
+        "expected_quality_m": 5000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "800m repetition",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "800m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          },
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 6,
+          "body": [
+            {
+              "type": "run",
+              "label": "400m repetition",
+              "distance_m": 400,
+              "pace_code": "REP_400_STANDARD",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "400m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          },
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 60,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "repeat",
+          "count": 5,
+          "body": [
+            {
+              "type": "run",
+              "label": "200m repetition",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "200m block",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 40,
+            "counts_toward_distance": false
+          },
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 40,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "half-marathon-long-run-21-1km",
+      "name": "Half Marathon Long Run",
+      "variant": "21.1km",
+      "category": "long_run_easy",
+      "role": "conversational_long_run",
+      "dose_family": "conversational_long_run",
+      "difficulty": "high_volume",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "total_distance_only",
+      "preferred_numeric_anchors": [],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": false,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 21100,
+        "expected_structured_m": 0,
+        "expected_quality_m": 0,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational long run",
+          "distance_m": 21100,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "mile-repeats-8km",
+      "name": "Mile Repeats",
+      "variant": "8km",
+      "category": "interval_repeats",
+      "role": "hard_session",
+      "dose_family": "long_interval",
+      "difficulty": "standard",
+      "phase_fit": [
+        "deload",
+        "assessment"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 8000,
+        "expected_structured_m": 4800,
+        "expected_quality_m": 4800,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "repeat",
+          "count": 3,
+          "body": [
+            {
+              "type": "run",
+              "label": "Mile repetition",
+              "distance_m": 1600,
+              "pace_code": "INTERVAL_LONG",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "Mile repetitions",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 120,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1200,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "on-off-ks-11km",
+      "name": "On Off Ks",
+      "variant": "11km",
+      "category": "threshold_alternation",
+      "role": "hard_session",
+      "dose_family": "threshold_repetition",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "paired_repeat_count",
+      "preferred_numeric_anchors": [
+        "pace_5k",
+        "pace_10k",
+        "pace_hm",
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 11000,
+        "expected_structured_m": 6000,
+        "expected_quality_m": 6000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "repeat",
+          "count": 3,
+          "body": [
+            {
+              "type": "sequence",
+              "body": [
+                {
+                  "type": "run",
+                  "label": "Controlled kilometre",
+                  "distance_m": 1000,
+                  "pace_code": "ON_OFF_OFF",
+                  "distance_class": "quality"
+                },
+                {
+                  "type": "run",
+                  "label": "Faster kilometre",
+                  "distance_m": 1000,
+                  "pace_code": "ON_OFF_ON",
+                  "distance_class": "quality"
+                }
+              ]
+            }
+          ],
+          "label": "Continuous off/on pairs",
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "over-and-unders-2km-9km",
+      "name": "Over and Unders 2km",
+      "variant": "9km",
+      "category": "threshold_alternation",
+      "role": "hard_session",
+      "dose_family": "threshold_repetition",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "single_pair_duration",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "candidate",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 9000,
+        "expected_structured_m": 4000,
+        "expected_quality_m": 2000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Under block",
+          "distance_m": 2000,
+          "pace_code": "STEADY_LONG",
+          "distance_class": "structured_non_quality"
+        },
+        {
+          "type": "run",
+          "label": "Over block",
+          "distance_m": 2000,
+          "pace_code": "THRESHOLD",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "progressive-long-run-16km",
+      "name": "Progressive Long Run",
+      "variant": "16km",
+      "category": "long_run_progressive",
+      "role": "structured_long_run",
+      "dose_family": "structured_long_run",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "proportional_blocks",
+      "preferred_numeric_anchors": [
+        "pace_hm",
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": false,
+      "additional_quality_stimulus": true,
+      "distance": {
+        "expected_total_m": 16000,
+        "expected_structured_m": 11000,
+        "expected_quality_m": 3000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 4000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 1",
+          "distance_m": 4000,
+          "pace_code": "STEADY_LONG",
+          "distance_class": "structured_non_quality"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 2",
+          "distance_m": 4000,
+          "pace_code": "PROGRESSIVE_MID",
+          "distance_class": "structured_non_quality"
+        },
+        {
+          "type": "run",
+          "label": "Controlled fast finish",
+          "distance_m": 3000,
+          "pace_code": "TEMPO_LONG",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational finish",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "progressive-long-run-18km",
+      "name": "Progressive Long Run",
+      "variant": "18km",
+      "category": "long_run_progressive",
+      "role": "structured_long_run",
+      "dose_family": "structured_long_run",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "proportional_blocks",
+      "preferred_numeric_anchors": [
+        "pace_hm",
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": false,
+      "additional_quality_stimulus": true,
+      "distance": {
+        "expected_total_m": 18000,
+        "expected_structured_m": 12000,
+        "expected_quality_m": 3000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 5000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 1",
+          "distance_m": 5000,
+          "pace_code": "STEADY_LONG",
+          "distance_class": "structured_non_quality"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 2",
+          "distance_m": 4000,
+          "pace_code": "PROGRESSIVE_MID",
+          "distance_class": "structured_non_quality"
+        },
+        {
+          "type": "run",
+          "label": "Controlled fast finish",
+          "distance_m": 3000,
+          "pace_code": "TEMPO_LONG",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational finish",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "progressive-run-10km",
+      "name": "Progressive Run",
+      "variant": "10km",
+      "category": "tempo_progressive",
+      "role": "hard_session",
+      "dose_family": "continuous_threshold",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "preserve_progression",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 10000,
+        "expected_structured_m": 6000,
+        "expected_quality_m": 6000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 1",
+          "distance_m": 2000,
+          "pace_code": "HMP_CURRENT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 2",
+          "distance_m": 2000,
+          "pace_code": "TEMPO_CONTROLLED",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Progressive block 3",
+          "distance_m": 2000,
+          "pace_code": "TEMPO_FAST_SHORT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "pyramid-intervals-10-9km",
+      "name": "Pyramid Intervals",
+      "variant": "10.9km",
+      "category": "interval_pyramid",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "preserve_pyramid_shape",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 10900,
+        "expected_structured_m": 6800,
+        "expected_quality_m": 6800,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "sequence",
+          "body": [
+            {
+              "type": "run",
+              "label": "200m up",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 60,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "400m up",
+              "distance_m": 400,
+              "pace_code": "PYRAMID_400",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "800m up",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1.2km up",
+              "distance_m": 1200,
+              "pace_code": "INTERVAL_LONG",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1.6km peak",
+              "distance_m": 1600,
+              "pace_code": "TEMPO_FAST_SHORT",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1.2km down",
+              "distance_m": 1200,
+              "pace_code": "INTERVAL_LONG",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "800m down",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "400m down",
+              "distance_m": 400,
+              "pace_code": "PYRAMID_400",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "200m down",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 60,
+              "counts_toward_distance": false
+            }
+          ],
+          "label": "Pyramid"
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1600,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "pyramid-intervals-9km",
+      "name": "Pyramid Intervals",
+      "variant": "9km",
+      "category": "interval_pyramid",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "preserve_pyramid_shape",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 9000,
+        "expected_structured_m": 6800,
+        "expected_quality_m": 6800,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 1200,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "sequence",
+          "body": [
+            {
+              "type": "run",
+              "label": "200m up",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 60,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "400m up",
+              "distance_m": 400,
+              "pace_code": "PYRAMID_400",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "800m up",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1.2km up",
+              "distance_m": 1200,
+              "pace_code": "INTERVAL_LONG",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1.6km peak",
+              "distance_m": 1600,
+              "pace_code": "TEMPO_FAST_SHORT",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1.2km down",
+              "distance_m": 1200,
+              "pace_code": "INTERVAL_LONG",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "800m down",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "400m down",
+              "distance_m": 400,
+              "pace_code": "PYRAMID_400",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "200m down",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 60,
+              "counts_toward_distance": false
+            }
+          ],
+          "label": "Pyramid"
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "pyramid-set-7km",
+      "name": "Pyramid Set",
+      "variant": "7km",
+      "category": "interval_pyramid",
+      "role": "hard_session",
+      "dose_family": "mixed_interval",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "deload",
+        "taper"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": true,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "preserve_pyramid_shape",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "candidate",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 7000,
+        "expected_structured_m": 5000,
+        "expected_quality_m": 5000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "sequence",
+          "body": [
+            {
+              "type": "run",
+              "label": "200m up",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 60,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "400m up",
+              "distance_m": 400,
+              "pace_code": "PYRAMID_400",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "600m up",
+              "distance_m": 600,
+              "pace_code": "REP_600_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "800m up",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "1km peak",
+              "distance_m": 1000,
+              "pace_code": "INTERVAL_1K_SHORT",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 120,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "800m down",
+              "distance_m": 800,
+              "pace_code": "INTERVAL_800",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "600m down",
+              "distance_m": 600,
+              "pace_code": "REP_600_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "400m down",
+              "distance_m": 400,
+              "pace_code": "PYRAMID_400",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 90,
+              "counts_toward_distance": false
+            },
+            {
+              "type": "run",
+              "label": "200m down",
+              "distance_m": 200,
+              "pace_code": "REP_200_FAST",
+              "distance_class": "quality"
+            },
+            {
+              "type": "recovery",
+              "mode": "walk",
+              "duration_s": 60,
+              "counts_toward_distance": false
+            }
+          ],
+          "label": "Pyramid"
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "race-practice-long-run-22km",
+      "name": "Race Practice Long Run",
+      "variant": "22km",
+      "category": "long_run_race_practice",
+      "role": "structured_long_run",
+      "dose_family": "structured_long_run",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "race_specific"
+      ],
+      "effort_fit": [
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "preserve_race_blocks",
+      "preferred_numeric_anchors": [
+        "pace_hm",
+        "pace_lt"
+      ],
+      "numeric_pace_required": true,
+      "rpe_fallback": false,
+      "selection_status": "active",
+      "counts_as_hard_session": false,
+      "additional_quality_stimulus": true,
+      "distance": {
+        "expected_total_m": 22000,
+        "expected_structured_m": 11000,
+        "expected_quality_m": 11000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 4000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Current HM-pace block",
+          "distance_m": 6000,
+          "pace_code": "HMP_CURRENT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 3500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Current HM-pace block",
+          "distance_m": 5000,
+          "pace_code": "HMP_CURRENT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational",
+          "distance_m": 3500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "rolling-300s-8-3km-build",
+      "name": "Rolling 300s",
+      "variant": "8.3km Build",
+      "category": "rolling_intervals",
+      "role": "hard_session",
+      "dose_family": "long_interval",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "paired_repeat_count",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 8300,
+        "expected_structured_m": 4800,
+        "expected_quality_m": 2400,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "repeat",
+          "count": 8,
+          "body": [
+            {
+              "type": "sequence",
+              "body": [
+                {
+                  "type": "run",
+                  "label": "Fast 300m",
+                  "distance_m": 300,
+                  "pace_code": "INTERVAL_LONG",
+                  "distance_class": "quality"
+                },
+                {
+                  "type": "run",
+                  "label": "Float 300m",
+                  "distance_m": 300,
+                  "pace_code": "FLOAT_ACTIVE_RECOVERY",
+                  "distance_class": "structured_non_quality"
+                }
+              ]
+            }
+          ],
+          "label": "Rolling pairs",
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "rolling-400s-9-1km",
+      "name": "Rolling 400s",
+      "variant": "9.1km",
+      "category": "rolling_intervals",
+      "role": "hard_session",
+      "dose_family": "long_interval",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "paired_repeat_count",
+      "preferred_numeric_anchors": [
+        "pace_3k",
+        "pace_5k"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 9100,
+        "expected_structured_m": 5600,
+        "expected_quality_m": 2800,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "repeat",
+          "count": 7,
+          "body": [
+            {
+              "type": "sequence",
+              "body": [
+                {
+                  "type": "run",
+                  "label": "Fast 400m",
+                  "distance_m": 400,
+                  "pace_code": "INTERVAL_LONG",
+                  "distance_class": "quality"
+                },
+                {
+                  "type": "run",
+                  "label": "Float 400m",
+                  "distance_m": 400,
+                  "pace_code": "FLOAT_ACTIVE_RECOVERY",
+                  "distance_class": "structured_non_quality"
+                }
+              ]
+            }
+          ],
+          "label": "Rolling pairs",
+          "after_block": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 90,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "taper-two-miler-8-2km",
+      "name": "Taper Two Miler",
+      "variant": "8.2km",
+      "category": "taper_sharpening",
+      "role": "taper_sharpening",
+      "dose_family": "taper_sharpening",
+      "difficulty": "standard",
+      "phase_fit": [
+        "taper"
+      ],
+      "effort_fit": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "taper_only": true,
+      "taper_eligible": true,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "taper_volume_context",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 8200,
+        "expected_structured_m": 3200,
+        "expected_quality_m": 3200,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up with relaxed strides",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low",
+          "embedded": [
+            {
+              "type": "stride",
+              "count": 4,
+              "duration_s": 15,
+              "pace_code": "STRIDE_RELAXED",
+              "distance_accounting": "included_in_parent"
+            }
+          ]
+        },
+        {
+          "type": "run",
+          "label": "Familiar sharpening block",
+          "distance_m": 3200,
+          "pace_code": "TEMPO_CONTROLLED",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "tempo-2-1-1-7-5km",
+      "name": "Tempo 2-1-1",
+      "variant": "7.5km",
+      "category": "tempo_ladder",
+      "role": "hard_session",
+      "dose_family": "threshold_repetition",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "work_segment_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 7500,
+        "expected_structured_m": 4000,
+        "expected_quality_m": 4000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Long tempo",
+          "distance_m": 2000,
+          "pace_code": "TEMPO_LONG",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 120,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Short tempo",
+          "distance_m": 1000,
+          "pace_code": "TEMPO_FAST_SHORT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Short tempo",
+          "distance_m": 1000,
+          "pace_code": "TEMPO_FAST_SHORT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "tempo-2km-repeats-11km",
+      "name": "Tempo 2km Repeats",
+      "variant": "11km",
+      "category": "tempo_repeats",
+      "role": "hard_session",
+      "dose_family": "threshold_repetition",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "repeat_count_or_auxiliary_distance",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 11000,
+        "expected_structured_m": 6000,
+        "expected_quality_m": 6000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "repeat",
+          "count": 3,
+          "body": [
+            {
+              "type": "run",
+              "label": "2km threshold repetition",
+              "distance_m": 2000,
+              "pace_code": "THRESHOLD",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "Threshold repetitions",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 120,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "tempo-3-2-1-11km",
+      "name": "Tempo 3-2-1",
+      "variant": "11km",
+      "category": "tempo_ladder",
+      "role": "hard_session",
+      "dose_family": "threshold_repetition",
+      "difficulty": "standard",
+      "phase_fit": [
+        "build"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "preserve_ladder_shape",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 11000,
+        "expected_structured_m": 6000,
+        "expected_quality_m": 6000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 3000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Long tempo",
+          "distance_m": 3000,
+          "pace_code": "TEMPO_LONG",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 180,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Threshold block",
+          "distance_m": 2000,
+          "pace_code": "THRESHOLD",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 120,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Short tempo",
+          "distance_m": 1000,
+          "pace_code": "TEMPO_FAST_SHORT",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 90,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "tempo-4km-repeats-11km",
+      "name": "Tempo 4km Repeats",
+      "variant": "11km",
+      "category": "tempo_repeats",
+      "role": "hard_session",
+      "dose_family": "threshold_repetition",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "work_segment_duration",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 11000,
+        "expected_structured_m": 8000,
+        "expected_quality_m": 8000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "repeat",
+          "count": 2,
+          "body": [
+            {
+              "type": "run",
+              "label": "4km tempo repetition",
+              "distance_m": 4000,
+              "pace_code": "TEMPO_LONG",
+              "distance_class": "quality"
+            }
+          ],
+          "label": "Long tempo repetitions",
+          "between_repeats": {
+            "type": "recovery",
+            "mode": "walk",
+            "duration_s": 180,
+            "counts_toward_distance": false
+          }
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 1000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "tempo-5km-10km",
+      "name": "Tempo 5km",
+      "variant": "10km",
+      "category": "tempo_continuous",
+      "role": "hard_session",
+      "dose_family": "continuous_threshold",
+      "difficulty": "standard",
+      "phase_fit": [
+        "deload",
+        "taper"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": true,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "continuous_work_duration",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "candidate",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 10000,
+        "expected_structured_m": 5000,
+        "expected_quality_m": 5000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Continuous tempo",
+          "distance_m": 5000,
+          "pace_code": "TEMPO_CONTROLLED",
+          "distance_class": "quality"
+        },
+        {
+          "type": "recovery",
+          "mode": "walk",
+          "duration_s": 150,
+          "counts_toward_distance": false
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2500,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    },
+    {
+      "id": "tempo-7km-11km",
+      "name": "Tempo 7km",
+      "variant": "11km",
+      "category": "tempo_continuous",
+      "role": "hard_session",
+      "dose_family": "continuous_threshold",
+      "difficulty": "advanced",
+      "phase_fit": [
+        "build",
+        "race_specific"
+      ],
+      "effort_fit": [
+        "medium",
+        "hard"
+      ],
+      "taper_only": false,
+      "taper_eligible": false,
+      "execution_controls": [
+        "rpe"
+      ],
+      "scaling_mode": "continuous_work_duration",
+      "preferred_numeric_anchors": [
+        "pace_lt"
+      ],
+      "numeric_pace_required": false,
+      "rpe_fallback": true,
+      "selection_status": "active",
+      "counts_as_hard_session": true,
+      "additional_quality_stimulus": false,
+      "distance": {
+        "expected_total_m": 11000,
+        "expected_structured_m": 7000,
+        "expected_quality_m": 7000,
+        "closure_status": "exact"
+      },
+      "steps": [
+        {
+          "type": "run",
+          "label": "Conversational warm-up",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        },
+        {
+          "type": "run",
+          "label": "Continuous tempo",
+          "distance_m": 7000,
+          "pace_code": "TEMPO_LONG",
+          "distance_class": "quality"
+        },
+        {
+          "type": "run",
+          "label": "Conversational cool-down",
+          "distance_m": 2000,
+          "pace_code": "CONVERSATIONAL",
+          "distance_class": "low"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "id": "rolling-300s-deload-alias",
+      "target": "rolling-300s-8-3km-build",
+      "selectable": false,
+      "context_tag": "deload"
+    }
+  ]
+}

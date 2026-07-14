@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/running-pace-calibration-input.v1.schema.json",
+  "title": "Running pace calibration input v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "review_date",
+    "unit",
+    "review_domain",
+    "target_surface",
+    "current_anchor",
+    "current_prescription",
+    "candidate_prescription",
+    "readiness",
+    "load_context",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "running-pace-calibration-input.v1"
+    },
+    "mode": {
+      "enum": ["assess", "validate"]
+    },
+    "review_date": {
+      "$ref": "#/$defs/date"
+    },
+    "unit": {
+      "enum": ["km", "mile"]
+    },
+    "review_domain": {
+      "$ref": "#/$defs/domain"
+    },
+    "target_surface": {
+      "enum": ["outdoor", "track", "treadmill"]
+    },
+    "current_anchor": {
+      "$ref": "#/$defs/currentAnchor"
+    },
+    "current_prescription": {
+      "$ref": "#/$defs/currentPrescription"
+    },
+    "candidate_prescription": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/candidatePrescription"}
+      ]
+    },
+    "readiness": {
+      "$ref": "#/$defs/readiness"
+    },
+    "load_context": {
+      "$ref": "#/$defs/loadContext"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"mode": {"const": "validate"}},
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": {
+          "candidate_prescription": {
+            "type": "object",
+            "properties": {
+              "provisional_started_at": {"$ref": "#/$defs/date"}
+            },
+            "required": ["provisional_started_at"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "nullableDate": {
+      "oneOf": [
+        {"$ref": "#/$defs/date"},
+        {"type": "null"}
+      ]
+    },
+    "pace": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "nullablePace": {
+      "oneOf": [
+        {"$ref": "#/$defs/pace"},
+        {"type": "null"}
+      ]
+    },
+    "domain": {
+      "enum": [
+        "short_interval",
+        "threshold",
+        "pace_10k",
+        "pace_hm",
+        "rolling",
+        "steady",
+        "conversational"
+      ]
+    },
+    "anchorType": {
+      "enum": [
+        "pace_3k",
+        "pace_5k",
+        "pace_10k",
+        "pace_hm",
+        "lt1",
+        "lt2",
+        "mlss",
+        "critical_speed",
+        "vt1",
+        "vt2",
+        "field_threshold_30min",
+        "device_threshold",
+        "none"
+      ]
+    },
+    "prescriptionSource": {
+      "enum": [
+        "pace_3k",
+        "pace_5k",
+        "pace_10k",
+        "pace_hm",
+        "lt1",
+        "lt2",
+        "mlss",
+        "critical_speed",
+        "vt1",
+        "vt2",
+        "field_threshold_30min",
+        "device_threshold",
+        "same_domain_training",
+        "none"
+      ]
+    },
+    "sourceType": {
+      "enum": [
+        "race",
+        "standardized_time_trial",
+        "lab_test",
+        "field_test",
+        "comparable_training_session",
+        "adjacent_distance_estimate",
+        "device_estimate",
+        "goal_time",
+        "none"
+      ]
+    },
+    "surface": {
+      "enum": ["outdoor", "track", "treadmill", "unknown"]
+    },
+    "currentAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_type",
+        "pace_seconds_per_unit",
+        "measured_at",
+        "source_type",
+        "protocol_id",
+        "surface",
+        "status"
+      ],
+      "properties": {
+        "anchor_type": {"$ref": "#/$defs/anchorType"},
+        "pace_seconds_per_unit": {"$ref": "#/$defs/nullablePace"},
+        "measured_at": {"$ref": "#/$defs/nullableDate"},
+        "source_type": {"$ref": "#/$defs/sourceType"},
+        "protocol_id": {
+          "oneOf": [
+            {"type": "string", "minLength": 1, "maxLength": 120},
+            {"type": "null"}
+          ]
+        },
+        "surface": {"$ref": "#/$defs/surface"},
+        "status": {"enum": ["validated", "provisional", "stale", "none"]}
+      }
+    },
+    "currentPrescription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pace_seconds_per_unit",
+        "status",
+        "validated_at",
+        "source_anchor_type"
+      ],
+      "properties": {
+        "pace_seconds_per_unit": {"$ref": "#/$defs/nullablePace"},
+        "status": {"enum": ["validated", "provisional", "stale", "none"]},
+        "validated_at": {"$ref": "#/$defs/nullableDate"},
+        "source_anchor_type": {"$ref": "#/$defs/prescriptionSource"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"status": {"const": "validated"}},
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "pace_seconds_per_unit": {"$ref": "#/$defs/pace"},
+              "validated_at": {"$ref": "#/$defs/date"}
+            }
+          }
+        }
+      ]
+    },
+    "candidatePrescription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pace_seconds_per_unit",
+        "basis",
+        "source_evidence_ids",
+        "rollback_pace_seconds_per_unit",
+        "provisional_started_at"
+      ],
+      "properties": {
+        "pace_seconds_per_unit": {"$ref": "#/$defs/pace"},
+        "basis": {
+          "enum": [
+            "direct_benchmark",
+            "training_trend",
+            "adjacent_estimate",
+            "device_estimate",
+            "coach_judgment"
+          ]
+        },
+        "source_evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 120}
+        },
+        "rollback_pace_seconds_per_unit": {"$ref": "#/$defs/nullablePace"},
+        "provisional_started_at": {"$ref": "#/$defs/nullableDate"}
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gait_altering_pain",
+        "returning_from_injury",
+        "systemic_illness",
+        "chest_pain",
+        "fainting",
+        "unusual_breathlessness",
+        "material_training_interruption",
+        "material_change_since_anchor",
+        "continuity_changed_at"
+      ],
+      "properties": {
+        "gait_altering_pain": {"type": "boolean"},
+        "returning_from_injury": {"type": "boolean"},
+        "systemic_illness": {"type": "boolean"},
+        "chest_pain": {"type": "boolean"},
+        "fainting": {"type": "boolean"},
+        "unusual_breathlessness": {"type": "boolean"},
+        "material_training_interruption": {"type": "boolean"},
+        "material_change_since_anchor": {"type": "boolean"},
+        "continuity_changed_at": {"$ref": "#/$defs/nullableDate"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {"properties": {"material_training_interruption": {"const": true}}, "required": ["material_training_interruption"]},
+              {"properties": {"material_change_since_anchor": {"const": true}}, "required": ["material_change_since_anchor"]}
+            ]
+          },
+          "then": {
+            "properties": {"continuity_changed_at": {"$ref": "#/$defs/date"}}
+          }
+        }
+      ]
+    },
+    "loadContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changed_axes"],
+      "properties": {
+        "changed_axes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["pace", "quality_volume", "density", "frequency", "weekly_volume"]
+          }
+        }
+      }
+    },
+    "comparability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "surface", "environment", "preparation"],
+      "properties": {
+        "protocol": {"enum": ["same", "comparable", "different", "unknown"]},
+        "surface": {"enum": ["same", "comparable", "different", "unknown"]},
+        "environment": {"enum": ["comparable", "confounded", "unknown"]},
+        "preparation": {"enum": ["comparable", "confounded", "unknown"]}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completed",
+        "protocol_complete",
+        "pacing",
+        "form",
+        "rpe_scale",
+        "rpe",
+        "expected_rpe_met",
+        "recovery_24h",
+        "recovery_48h",
+        "pain",
+        "illness"
+      ],
+      "properties": {
+        "completed": {"type": ["boolean", "null"]},
+        "protocol_complete": {"type": ["boolean", "null"]},
+        "pacing": {
+          "enum": ["stable", "planned_fade", "mild_unplanned_fade", "significant_fade", "unknown"]
+        },
+        "form": {"enum": ["stable", "deteriorated", "unknown"]},
+        "rpe_scale": {"enum": ["cr10", "borg_6_20", "other", null]},
+        "rpe": {
+          "oneOf": [
+            {"type": "number", "minimum": 0, "maximum": 20},
+            {"type": "null"}
+          ]
+        },
+        "expected_rpe_met": {"type": ["boolean", "null"]},
+        "recovery_24h": {"enum": ["normal", "delayed", "unknown"]},
+        "recovery_48h": {"enum": ["normal", "delayed", "unknown"]},
+        "pain": {"type": ["boolean", "null"]},
+        "illness": {"type": ["boolean", "null"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "date",
+        "supports_domain",
+        "anchor_type",
+        "pace_seconds_per_unit",
+        "raw_result",
+        "protocol_id",
+        "surface",
+        "prior_comparable_count",
+        "personal_typical_error_seconds_per_unit",
+        "comparability",
+        "outcome"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 120},
+        "type": {
+          "enum": [
+            "race",
+            "standardized_time_trial",
+            "lab_test",
+            "field_test",
+            "comparable_training_session",
+            "adjacent_distance_estimate",
+            "device_estimate",
+            "goal_time"
+          ]
+        },
+        "date": {"$ref": "#/$defs/date"},
+        "supports_domain": {"$ref": "#/$defs/domain"},
+        "anchor_type": {"$ref": "#/$defs/anchorType"},
+        "pace_seconds_per_unit": {"$ref": "#/$defs/nullablePace"},
+        "raw_result": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["distance", "distance_unit", "elapsed_seconds"],
+              "properties": {
+                "distance": {"type": "number", "exclusiveMinimum": 0},
+                "distance_unit": {"enum": ["m", "km", "mile"]},
+                "elapsed_seconds": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          ]
+        },
+        "protocol_id": {
+          "oneOf": [
+            {"type": "string", "minLength": 1, "maxLength": 120},
+            {"type": "null"}
+          ]
+        },
+        "surface": {"$ref": "#/$defs/surface"},
+        "prior_comparable_count": {"type": "integer", "minimum": 0},
+        "personal_typical_error_seconds_per_unit": {
+          "oneOf": [
+            {"type": "number", "minimum": 0},
+            {"type": "null"}
+          ]
+        },
+        "comparability": {"$ref": "#/$defs/comparability"},
+        "outcome": {"$ref": "#/$defs/outcome"}
+      }
+    }
+  }
+}

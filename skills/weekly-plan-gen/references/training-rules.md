@@ -7,7 +7,8 @@ Load numbers, scheduling, deload cadence, and progression rails for weekly plan 
 - Weekly plans live in `plan/week-<start>-<end>.md` (no phase suffix — the phase varies per athlete and is stated in the plan title, not the filename).
 - Match the active week by date before reading or changing a plan.
 - The plan file is the single source of truth for the week's training.
-- The post-execution review checklist in the newest completed week is the canonical location of the threshold pace anchor — read the CURRENT anchor from there, never a remembered value.
+- `athlete/pace-state.json` is the canonical location for numerical hard-session prescriptions. Match domain and surface, use only the active validated prescription for ordinary planning, and treat profile/plan/retro values as dated display snapshots or evidence.
+- A provisional pace candidate never replaces the active validated prescription. It may appear only in its named validation session with every non-pace load axis held stable; if no active validated prescription exists, use an allowed RPE/form fallback.
 
 ## Scheduling Constraints
 

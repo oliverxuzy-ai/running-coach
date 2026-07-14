@@ -8,6 +8,14 @@ This repository is the dual-host plugin source, not an athlete training workspac
 - Codex host adapter: `.codex-plugin/plugin.json`.
 - Shared runtime: `skills/`; never duplicate it under `.agents/skills` or `.codex/skills`.
 - Provider infrastructure: `skills/data-access/`. It owns Garmin/Strava/WHOOP discovery, one explicitly selected Garmin-or-Strava activity route, provenance, normalization, and Garmin-or-WHOOP recovery-series isolation.
+- Full-block planning: `skills/generate-running-plan/`. It is an independent,
+  explicitly invoked skill that collects its own additional inputs and builds a
+  complete Week 1-12 plan from the training library. It does not replace
+  onboarding and is not called automatically by the rolling weekly workflow.
+- Pace calibration: `skills/recalibrate-running-paces/`. It owns the
+  evidence-gated pace state machine used by analysis, retrospective, and
+  next-week planning; provisional paces must not leak into ordinary multiweek
+  prescriptions.
 - Coaching core: the other skills and their training references. Provider work must not change heart-rate-zone math, readiness thresholds, load formulas, progression rules, or planning doctrine.
 
 Keep the Claude and Codex manifest name/version aligned. Do not bundle credentials or an absolute local MCP executable. Users register only the providers they choose; onboarding verifies them before use.

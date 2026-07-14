@@ -6,7 +6,7 @@
     {
       "name": "running-coach",
       "source": "./",
-      "description": "Evidence-led running coach with selectable Garmin, Strava, and WHOOP providers."
+      "description": "Evidence-led running coach with selectable providers, complete 12-week plans, pace recalibration, and rolling weekly coaching."
     }
   ]
 }

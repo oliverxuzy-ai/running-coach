@@ -19,8 +19,8 @@
 
 ## Threshold Anchors
 - LTHR: {N} ({source}; LT2 landmark, not a tempo ceiling)
-- Threshold pace anchor: {pace} ({source session/race}, PROVISIONAL until first calibrated threshold session)
-- Current anchor location rule: newest completed week's retro checklist overrides this line.
+- Threshold pace snapshot: {pace | unset} ({source session/race | none}; display only)
+- Current prescription location: `athlete/pace-state.json`; only an active validated matching domain/surface entry may drive numerical hard-session targets.
 
 ## Current Capacity (12-week canonical activity window ending {DATE})
 - Weekly volume: {N} km (range {a}-{b})   · Runs/week: {N}   · Longest recent run: {N} km

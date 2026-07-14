@@ -5,14 +5,14 @@ description: Cold-start onboarding for the running-coach system. Use when a user
 
 # Coach Init
 
-Cold-start onboarding. This is the system's entry point: it builds the athlete's data **workspace** — the folder every other skill reads and writes. The plugin holds methodology and is read-only; ALL personal facts live in the workspace, primarily `athlete/profile.md` and `athlete/quirks.md`.
+Cold-start onboarding. This is the system's entry point: it builds the athlete's data **workspace** — the folder every other skill reads and writes. The plugin holds methodology and is read-only; ALL personal facts live in the workspace, primarily `athlete/profile.md`, `athlete/quirks.md`, `athlete/data-sources.json`, and `athlete/pace-state.json`.
 
 Run the five phases in order. Two hard invariants across all of them:
 
 - **Never block.** Every branch must end with a usable profile. Manual entry at LOW confidence is the final fallback — a re-baseline rule then corrects each LOW value from real data.
 - **The first plan never steps volume up.** Week 1 is anchored to observed current volume with no increase (`weekly-plan-gen` first-week rule).
 
-Templates live in `templates/` (`profile-template.md`, `quirks-template.md`, `data-sources-template.json`, `workspace-agent-md.md`); the import parser is `scripts/parse_imports.py`, and the non-destructive legacy helper is `scripts/migrate_workspace.py`. Throughout, `<plugin>` = this plugin's root, `<workspace>` = the athlete's target workspace directory. Use the `data-access` skill for every MCP discovery, fetch, primary-source selection, normalization, and provenance step.
+Templates live in `templates/` (`profile-template.md`, `quirks-template.md`, `data-sources-template.json`, `workspace-agent-md.md`) plus `recalibrate-running-paces/references/pace-state-template.json`; the import parser is `scripts/parse_imports.py`, and the non-destructive legacy helper is `scripts/migrate_workspace.py`. Throughout, `<plugin>` = this plugin's root, `<workspace>` = the athlete's target workspace directory. Use the `data-access` skill for every MCP discovery, fetch, primary-source selection, normalization, and provenance step.
 
 ## What this builds
 
@@ -24,11 +24,13 @@ Templates live in `templates/` (`profile-template.md`, `quirks-template.md`, `da
     profile.md                  # from profile-template.md, every placeholder filled
     quirks.md                   # from quirks-template.md, with the capability probe result
     data-sources.json           # verified providers, capabilities, and routing (no secrets)
+    pace-state.json             # active validated + provisional pace state by domain/surface
     imports/                    # drop FIT / Apple Health export.xml / CSV here
       baseline-history.json     # only if the import path was used
-  plan/                         # weekly-plan-gen writes week-1.md here
+  plan/                         # weekly-plan-gen writes week-<start>-<end>.md here
   record/
     plan-execution/             # empty; retros land here
+    pace-calibration/           # empty; auditable pace decisions land here
     niggle-log.md               # header only, seeded from the injury interview
   model/                        # optional; fitness-history.json + params.json if seeded
 ```
@@ -82,7 +84,7 @@ Either way you end with a usable profile.
 - **Resting HR** = selected recovery-primary/imported 30-day baseline if available; else the user's stated resting HR (LOW). Record provider, exact provider-native metric source, and window; keep one metric path throughout the baseline.
 - **Max HR** = observed peak from Phase 2 streams (confidence = measured) when available; else the age formula `208 − 0.7 × age` (confidence = LOW; flag "update on first observed race/test peak").
 - **HRR / Karvonen zone table.** Compute each boundary as `restingHR + percent × (maxHR − restingHR)`; **round boundaries DOWN** (last bpm inside a zone = `floor(boundary)`); the Easy/LSD hard cap = `floor(70% boundary) + 1`. Bands: Z1 <60, Z2 60-70, Z3 70-80, Z4 80-90, Z5 90-100. Method reference: `training-analysis/references/heart-rate-zones.md`. Fill the zone table in `profile-template.md`.
-- **Threshold anchors.** LTHR = a physiological LT2 landmark (from a race/hard-effort HR if available), never a tempo ceiling. **Threshold pace anchor**, in priority order: (1) a recent race → derive per `training-analysis/references/race-prediction.md`; else (2) the hardest recent sustained effort's pace; else (3) leave it "unset — first threshold session will calibrate". Mark it PROVISIONAL; note that at analysis time the newest completed week's retro checklist overrides this line.
+- **Threshold records.** LTHR = a physiological LT2 landmark (from a race/hard-effort HR if available), never a tempo ceiling. A recent same-domain race/test or sustained workout may seed a capability/candidate evidence record for `recalibrate-running-paces`; it never directly becomes an active workout prescription. Show only a dated display snapshot in the profile. The canonical prescription state is `athlete/pace-state.json`; absent validated state, Week 1 uses an allowed RPE/form fallback.
 - **Current capacity.** Fill weekly volume (mean + range), runs/week, longest recent run, and intensity tolerance from canonical activities — cite the actual recent interval/tempo sessions as evidence, or write "none — Z2-only start" if there are none.
 - **Capability probe.** Verify activity list/details/laps/HR/pace/power/location only on the selected activity primary; do not fetch an enabled non-primary provider's activities merely to verify it. Verify recovery RHR/HRV/sleep only along the selected Garmin-or-WHOOP recovery route. Keep tool-only capabilities `advertised` until a permitted real call proves them. Write full state to `athlete/data-sources.json` and a short human-readable summary to `quirks.md`. Analyze only within demonstrated account and per-activity capabilities.
 
@@ -105,13 +107,14 @@ Topics:
    - `athlete/profile.md` from `profile-template.md`.
    - `athlete/quirks.md` from `quirks-template.md` (capability-probe line filled; entries "(none yet)").
    - `athlete/data-sources.json` from `data-sources-template.json`: set `probed_at`, `routing.enabled_providers`, the explicit `activity_primary`, its derived zero-or-one-item `activity_discovery`, every provider/capability state, and the independent `recovery_primary`, using real JSON arrays/nulls (never string placeholders). Mark unselected providers `not_selected` with all capabilities `missing`, store no secrets, and run `data-access/scripts/validate_state.py` before continuing. On refresh, validate a separate candidate with `--previous`; pass a primary-change authorization flag only after that exact user choice.
+   - `athlete/pace-state.json` from `recalibrate-running-paces/references/pace-state-template.json`. Keep it blank unless eligible same-domain evidence was actually assessed by `recalibrate-running-paces`; never promote an inferred or legacy pace to validated during file creation.
    - `<workspace>/CLAUDE.md` and `<workspace>/AGENTS.md` as identical copies of `workspace-agent-md.md` ({LANG}/{TZ} filled). This lets the same athlete workspace open in Claude Code or Codex later without re-onboarding.
-   - Create empty `record/plan-execution/`, and `record/niggle-log.md` with its header + any niggle seeded in Phase 4.
+   - Create empty `record/plan-execution/` and `record/pace-calibration/`, and `record/niggle-log.md` with its header + any niggle seeded in Phase 4.
    - Create `athlete/imports/` (with `baseline-history.json` if the import path was used). Do not create or use `athlete/cache/activity-index.json`; a legacy cache, if already present, remains untouched.
 2. **Warning-signature scan.** Scan the pulled/imported window for the default signature (sustained RHR rise + HRV downtrend + a performance/VO2max plateau-then-drop over the same window, per `overtraining.md`). If candidates appear, **describe them and get the user's confirmation before writing** them into the profile's Warning Signature section. If none, leave the "none yet — default signature applies" line.
 3. **Generate Week 1.** Invoke `weekly-plan-gen`. No retro exists, so its first-week rule fires: volume = observed current weekly volume (**no step-up**); LSD ≤ recent longest + 10%; quality only with demonstrated intensity tolerance; beginners start Z2-only; honor every Injury & Safety Cap and Schedule Constraint; surface open decisions first. The plan lands in `plan/`.
 4. **Optional model seed.** If the user has watch VO2max readings or race results, seed `model/fitness-history.json` (points in the priority order in `fitness-model`) and offer `fitness-model` calibration (writes `model/params.json`). Skip cleanly if there is nothing to seed.
-5. **Print the usage one-pager** — how to ask for daily run analysis; that the morning readiness gate is user-initiated only (asked before today's session, never proactive); the weekly rhythm (weekly-retro → weekly-plan-gen); where personal facts live (`athlete/profile.md` + `athlete/quirks.md`); and how quirks accrue (proposed during analysis, confirmed, then appended).
+5. **Print the usage one-pager** — how to ask for daily run analysis; that the morning readiness gate is user-initiated only (asked before today's session, never proactive); the weekly rhythm (weekly-retro → recalibrate-running-paces when triggered → weekly-plan-gen); where personal facts live (`athlete/profile.md`, `athlete/quirks.md`, `athlete/data-sources.json`, and `athlete/pace-state.json`); and how quirks accrue (proposed during analysis, confirmed, then appended). Explain that `generate-running-plan` is a separate, explicit opt-in skill for a one-time self-contained Week 1-12 program: it asks for additional planning inputs and is not run automatically by onboarding or the weekly loop.
 
 ## Safety rails
 
@@ -130,6 +133,6 @@ List these explicitly to the user at the end of onboarding, each with its self-c
 - **Resting HR (if user-reported / thin history).** Self-corrects: once the device 30-day rolling RHR baseline moves ≥ 3 bpm from the profile value, recompute the zone table and update the effective date; propagate to the week plan's gate table.
 - **Max HR (age-formula fallback).** Self-corrects: the first observed race/test peak above the current max HR replaces it and triggers a full zone-table recompute + effective-date update.
 - **HRR zone table.** Derived from RHR + max HR — it inherits their LOW flag and is recomputed whenever either re-baselines (propagation rule in `heart-rate-zones.md`).
-- **Threshold pace anchor (PROVISIONAL).** Self-corrects: the newest completed week's retro checklist overrides it; re-anchor after any threshold block, race, or time trial, preferring the newest field evidence.
+- **Threshold pace snapshot (if present).** Self-corrects through `recalibrate-running-paces`: new same-domain evidence opens an assess/validate decision, faster prescriptions remain provisional until a controlled trial passes, and only `athlete/pace-state.json` supplies the active value.
 - **HRV baseline / normal band (degraded mode).** Self-corrects: once ≥ 14 days of continuous HRV from one selected recovery provider exist, compute the 30-60-day mean ± 0.5 × CV band and switch the morning gate from subjective-only back to the full autonomic gate.
 - **Current capacity / intensity tolerance.** Self-corrects: the first weekly retro replaces the onboarding estimate with landed, measured volume and demonstrated intensity tolerance.

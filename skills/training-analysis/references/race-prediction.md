@@ -1,6 +1,6 @@
 # Race Prediction And Test Protocol
 
-Current values live in the workspace file `athlete/profile.md`; treat every number there as a dated snapshot and check its effective date.
+Goals, heart-rate baselines, and capacity context live in `athlete/profile.md`; numerical hard-session prescriptions live in `athlete/pace-state.json`. Treat profile, plan, and retro values as dated snapshots.
 
 Load this file when predicting race/time-trial results (e.g. the profile's target race), planning a taper or test day, or re-anchoring after a race/test.
 
@@ -14,7 +14,7 @@ Report a range from at least two methods and state each method's input. Never pr
    - `VDOT = VO2 ÷ %VO2max`. Predict the target distance by solving the same pair for the target time (iterate) or use Daniels tables.
    - Cross-check VDOT against the Apple Watch VO2max reading: a gap is informative (running economy, Apple's known underestimation at higher fitness, heat-suppressed readings) — not an error to reconcile away.
 2. Riegel: `T2 = T1 × (D2/D1)^1.06`. Interpolation and nearby distances only (5K↔10K); with 2+ recent results, fit a personal exponent. Optimistic for large extrapolations.
-3. Critical Speed (often the best fit — built from sessions the program already produces): take ≥2 maximal-quality efforts of 3-15 min (e.g. a 3-5 min VO2 rep and a 10-15 min threshold rep; best mean speeds from laps/streams), linear-fit `distance = D′ + CS·t`. CS (m/s) ≈ sustainable threshold speed; D′ = anaerobic capacity (m). Target-race prediction: solve `D_target = D′ + CS·t` for the target distance (e.g. `5000 = D′ + CS·t` for a 5K). Also use CS as a sanity check on the current threshold-pace anchor.
+3. Critical Speed (often the best fit — built from sessions the program already produces): take ≥2 maximal-quality efforts of 3-15 min (e.g. a 3-5 min VO2 rep and a 10-15 min threshold rep; best mean speeds from laps/streams), linear-fit `distance = D′ + CS·t`. CS (m/s) ≈ sustainable threshold speed; D′ = anaerobic capacity (m). Target-race prediction: solve `D_target = D′ + CS·t` for the target distance (e.g. `5000 = D′ + CS·t` for a 5K). Use CS only as a sanity check or named candidate against the matching active validated threshold prescription; do not activate it directly.
 
 Corrections:
 
@@ -40,8 +40,8 @@ Corrections:
 
 Run immediately after the test analysis:
 
-1. Threshold anchor: derive the new threshold pace (from CS fit or VDOT T-pace) and record it in the week's retro checklist — that checklist is the canonical anchor location (`heart-rate-zones.md` rule).
+1. Pace review: preserve the race/test's exact capability domain and build a `recalibrate-running-paces` evidence record. A CS/VDOT-derived threshold or adjacent-distance value is a candidate, not an automatically validated threshold prescription. Run a separate same-domain review for every proposed use and write accepted state only to `athlete/pace-state.json`.
 2. Max HR: if the test peak exceeded the profile's current max HR, update `heart-rate-zones.md` per its re-baseline rule, including the propagation step.
 3. Recompute VDOT and CS with the result; log the race time + date as the new PB reference.
 4. Recalibrate the VO2max model anchors (see the fitness-model skill).
-5. Regenerate the next training block with the new anchors (weekly-plan-gen).
+5. Generate the next week with `weekly-plan-gen` from active validated pace state. If the user explicitly wants a new self-contained Week 1-12 program, invoke `generate-running-plan` separately and collect its additional required inputs.

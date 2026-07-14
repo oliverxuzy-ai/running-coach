@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely add dual-host/provider infrastructure to an existing athlete workspace."""
+"""Safely add dual-host/provider/pace infrastructure to an athlete workspace."""
 
 from __future__ import annotations
 
@@ -19,6 +19,12 @@ PLUGIN_ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE_DIR = PLUGIN_ROOT / "coach-init" / "templates"
 INSTRUCTION_TEMPLATE = TEMPLATE_DIR / "workspace-agent-md.md"
 STATE_TEMPLATE = TEMPLATE_DIR / "data-sources-template.json"
+PACE_STATE_TEMPLATE = (
+    PLUGIN_ROOT
+    / "recalibrate-running-paces"
+    / "references"
+    / "pace-state-template.json"
+)
 
 
 def _atomic_create(path, content):
@@ -68,6 +74,7 @@ def plan_migration(workspace, *, language=None, timezone_name=None):
     claude = workspace / "CLAUDE.md"
     agents = workspace / "AGENTS.md"
     state = workspace / "athlete" / "data-sources.json"
+    pace_state = workspace / "athlete" / "pace-state.json"
     actions = []
     warnings = []
 
@@ -91,6 +98,13 @@ def plan_migration(workspace, *, language=None, timezone_name=None):
         actions.append(("write", state, state_content))
     elif not state.is_file():
         raise MigrationError("athlete/data-sources.json exists but is not a regular file")
+
+    if not pace_state.exists():
+        pace_state_content = PACE_STATE_TEMPLATE.read_text(encoding="utf-8")
+        json.loads(pace_state_content)
+        actions.append(("write", pace_state, pace_state_content))
+    elif not pace_state.is_file():
+        raise MigrationError("athlete/pace-state.json exists but is not a regular file")
 
     return workspace, actions, warnings
 

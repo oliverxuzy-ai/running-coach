@@ -1,13 +1,13 @@
 ---
 name: training-analysis
-description: Analyze running records from the selected Garmin or Strava activity primary, recovery/sleep from the selected Garmin or WHOOP recovery primary, race or workout retrospectives, heart-rate zones, and overtraining signals. Use when the user asks to analyze a run, compare a workout to plan, check today's recovery or readiness before training, interpret HR zones, review VO2max/HRV/RHR trends, calibrate the threshold pace anchor, quantify training load, predict a race or 5K time, decide whether to adjust training load, or assess weather/heat impact on an outdoor run.
+description: Analyze running records from the selected Garmin or Strava activity primary, recovery/sleep from the selected Garmin or WHOOP recovery primary, race or workout retrospectives, heart-rate zones, and overtraining signals. Use when the user asks to analyze a run, compare a workout to plan, check today's recovery or readiness before training, interpret HR zones, review VO2max/HRV/RHR trends, prepare evidence for a running-pace calibration, quantify training load, predict a race or 5K time, decide whether to adjust training load, or assess weather/heat impact on an outdoor run.
 ---
 
 # Training Analysis
 
 ## Workflow
 
-1. Read `athlete/profile.md`, `athlete/quirks.md`, and `athlete/data-sources.json` first. If the profile exists but `data-sources.json` does not, invoke `coach-init` in infra migration mode to add provider state without changing the profile or coaching values, then resume. Resolve relative dates in the profile's timezone. Produce user-facing output in the profile's language.
+1. Read `athlete/profile.md`, `athlete/quirks.md`, `athlete/data-sources.json`, and `athlete/pace-state.json` first. If the profile exists but either typed state file is absent, invoke `coach-init` in infra migration mode to add blank infrastructure state without changing the profile or coaching values, then resume. Resolve relative dates in the profile's timezone. Produce user-facing output in the profile's language.
 2. Find the matching weekly plan in `plan/week-*.md` when the question references planned training.
 3. Load only the references needed for the task:
    - Shared report shape and evidence requirements: `references/reporting-standards.md`
@@ -32,7 +32,16 @@ description: Analyze running records from the selected Garmin or Strava activity
 7. Compare execution against the plan, HR zones, and recovery state.
 8. Produce the shared report and always finish with the Coach Summary in `references/reporting-standards.md`.
 
-For full weekly retrospectives use the `weekly-retro` skill (it drives this skill for per-run drilldowns); for generating next week's plan use `weekly-plan-gen`.
+For full weekly retrospectives use the `weekly-retro` skill (it drives this skill for per-run drilldowns); for generating next week's plan use `weekly-plan-gen`. For a one-time, self-contained Week 1-12 program use `generate-running-plan` only when the user explicitly requests that separate artifact.
+
+## Pace-calibration evidence
+
+When a race, standardized test, comparable same-domain workout trend, or a provisional validation session may change a numerical hard-session prescription:
+
+1. Analyze the session normally, then build one `recalibrate-running-paces` evidence record for exactly one prescription domain and target surface. Preserve the exact benchmark definition; do not relabel a device estimate, field test, LT2, critical speed, or treadmill result as another construct.
+2. Include the reviewed work-segment pace rather than whole-run pace, protocol/surface/environment comparability, completion, named RPE scale, form/pacing, pain/illness, and 24-hour/48-hour recovery when known. Missing observations remain unknown and cannot become GREEN.
+3. Invoke `recalibrate-running-paces` for the decision. This skill supplies evidence; it never activates, rolls back, or marks a prescription stale by itself.
+4. Treat race-prediction or device-derived cross-domain values as candidates only. A better race or test result may validate its own capability anchor while its derived workout prescription remains provisional.
 
 ## Morning Readiness Check (today's recovery)
 
@@ -64,3 +73,4 @@ Use `references/reporting-standards.md` for every completed-run analysis and `re
 - Do not trend single watch VO2max readings from hot days, treadmill runs, or interval-only days; cross-anchor the trend per `references/data-sources.md`.
 - Never present ACWR as an injury predictor; it is descriptive only (`references/training-load.md`).
 - Treat every dated value in the references and the profile (threshold anchors, resting/max HR, zone table, worked examples) as a snapshot of when it was written. When a source-of-truth pointer exists, fetch the current value at analysis time; never analyze against a snapshot number without checking for a newer calibration.
+- Numerical hard-session prescriptions come only from the active validated entry for the matching domain and surface in `athlete/pace-state.json`. Never copy a provisional candidate into ordinary training or use one domain's evidence to update another.

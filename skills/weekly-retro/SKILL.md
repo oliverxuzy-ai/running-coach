@@ -9,25 +9,26 @@ Produce the weekly plan-execution retrospective, backfill the plan file's checkl
 
 ## Workflow
 
-1. Read `athlete/profile.md`, `athlete/quirks.md`, and `athlete/data-sources.json` first. If the profile exists but `data-sources.json` does not, invoke `coach-init` in infra migration mode to add provider state without changing the profile or coaching values, then resume. Resolve relative dates and week boundaries in the profile's timezone; produce user-facing output in the profile's language.
+1. Read `athlete/profile.md`, `athlete/quirks.md`, `athlete/data-sources.json`, and `athlete/pace-state.json` first. If the profile exists but either typed state file is absent, invoke `coach-init` in infra migration mode to add blank infrastructure state without changing the profile or coaching values, then resume. Resolve relative dates and week boundaries in the profile's timezone; produce user-facing output in the profile's language.
 2. Resolve the week; find the matching `plan/week-*.md`. If the week isn't over, confirm the user wants a partial retro.
 3. Read the plan's day-by-day schedule and post-execution review checklist — the checklist defines what THIS retro must answer (each week's calibration questions differ).
 4. Pull the week's data through `data-access`, using `training-analysis` methods throughout:
    - Normalized activities: fetch only from the selected Garmin-or-Strava activity primary, then fetch that same provider's details + laps for every day and verified streams for quality sessions and the LSD (dwell, EF, decoupling per `training-analysis/references/derived-metrics.md`).
    - Selected recovery primary: raw RHR/HRV/sleep for the 7 days, compared only with that provider's own baseline (failure playbooks in `training-analysis/references/data-sources.md`).
    - Weather for the LSD / any anomalous outdoor run per `training-analysis/references/weather-context.md`.
-5. Ask the user (don't invent): session RPEs if load will be computed in sRPE, a one-line mood/vigor check, niggle updates (sync `record/niggle-log.md`), body weight.
+5. Ask the user (don't invent): session RPEs if load will be computed in sRPE, a one-line mood/vigor check, niggle updates (sync `record/niggle-log.md`), body weight, and—when a quality session may calibrate pace—its named RPE scale plus 24-hour and 48-hour recovery/form observations.
 6. Compute, per `training-analysis` references:
    - Per-day completion states (table below).
-   - Quality-session deep dive: per-rep pace/HR/power, dwell at ≥ LTHR−2 and > LTHR (from the profile), negative-split verification; when the plan asked for a threshold calibration, derive the new pace anchor.
+   - Quality-session deep dive: per-rep pace/HR/power, dwell at ≥ LTHR−2 and > LTHR (from the profile), and negative-split verification. When the plan asked for a pace validation, construct same-domain evidence for `recalibrate-running-paces`; do not derive or activate an anchor directly.
    - LSD: Z2 discipline, EF, decoupling %, margin/relative intensity.
    - Weekly 80/20 audit — BOTH calibers, labeled (session count AND time-in-zone).
    - Weekly load, %-change vs prior week, monotony & strain (`training-analysis/references/training-load.md`).
    - Recovery trajectory table (Recovery / HRV / RHR per day) + overtraining signature check (`training-analysis/references/overtraining.md`).
    - Shoe mileage check when a pair is near threshold (`training-analysis/references/data-sources.md`).
-7. Write the retro to `record/plan-execution/week-<start>-<end>-execution.md` (same date slug as the plan file) using the template below.
-8. Backfill the plan file's post-execution review checklist: `[x]` answered with data inline, `[~]` partially answerable, `[ ]` awaiting user input — mirror what the existing weeks look like.
-9. End with the carry-forward block, then offer to run `weekly-plan-gen` for next week.
+7. If the week contains an eligible benchmark, a provisional pace trial, or a mature same-domain trend, invoke `recalibrate-running-paces` in `assess` or `validate` mode for one domain at a time. Save its audit result under `record/pace-calibration/`, then apply it to `athlete/pace-state.json` with that skill's atomic state helper. A missing RPE, form, pain/illness, or 24/48-hour observation cannot be silently marked GREEN.
+8. Write the retro to `record/plan-execution/week-<start>-<end>-execution.md` (same date slug as the plan file) using the template below.
+9. Backfill the plan file's post-execution review checklist: `[x]` answered with data inline, `[~]` partially answerable, `[ ]` awaiting user input — mirror what the existing weeks look like.
+10. End with the carry-forward block, then offer to run `weekly-plan-gen` for next week.
 
 ## Completion States (per-day judgment)
 
@@ -58,7 +59,7 @@ Section headings render in the athlete's OUTPUT language at generation time.
 ## Data caveats                 ← data caveats/outages, if any
 ```
 
-Carry-forward block must contain: current threshold anchor (pace @ HR, with source session), gate/recovery status (any amber/red pattern), niggle status, weekly volume landed + recommended next step, discipline items to carry (e.g. Z2 cap), and any user decisions needed for next week. If the retro calibrated a new threshold anchor or observed a new max HR, update `athlete/profile.md` in the same session (re-baseline propagation per `training-analysis/references/heart-rate-zones.md`).
+Carry-forward block must contain: the active validated pace prescription for each relevant domain/surface plus any provisional validation action (from `athlete/pace-state.json`), gate/recovery status (any amber/red pattern), niggle status, weekly volume landed + recommended next step, discipline items to carry (e.g. Z2 cap), and any user decisions needed for next week. If the retro observed a new max HR, update `athlete/profile.md` in the same session using the re-baseline propagation in `training-analysis/references/heart-rate-zones.md`. Pace decisions update `athlete/pace-state.json`; the profile may display a dated snapshot but is not the pace source of truth.
 
 ## Quirk accrual
 
@@ -73,3 +74,4 @@ Carry-forward block must contain: current threshold anchor (pace @ HR, with sour
 - Trim planned pauses recorded in `athlete/quirks.md` before EF/decoupling; verify rep counts from HR streams, not laps.
 - If a selected provider or capability is missing/broken, follow the `data-access` and `training-analysis/references/data-sources.md` playbooks and document it in the data-caveats section. Never silently switch to another enabled activity provider.
 - Scheduling-preference deviations (a same-day run+strength, an off-default two-a-day) are plan-default mismatches, not execution failures, and not ✅/❌ named deviations — they are the athlete's prerogative when capacity allowed. Grade them neutrally (use 🔁 only if a session actually moved); surface only a genuine load/recovery consequence, never the schedule-preference mismatch itself.
+- A completed session is not automatically calibration-GREEN. GREEN additionally requires same-domain/surface comparability, intended RPE, stable form/pacing, no pain/illness, and normal 24-hour and 48-hour observations as defined by `recalibrate-running-paces`.

@@ -136,6 +136,8 @@ expected_skills = {
     "coach-init",
     "data-access",
     "fitness-model",
+    "generate-running-plan",
+    "recalibrate-running-paces",
     "training-analysis",
     "weekly-plan-gen",
     "weekly-retro",
@@ -172,11 +174,11 @@ discovered = [
 ]
 expected_inventory = collections.Counter(expected_skills)
 expected_inventory["coach-init"] += 1
-if discovered_count != 7 or collections.Counter(discovered) != expected_inventory:
+if discovered_count != 9 or collections.Counter(discovered) != expected_inventory:
     raise SystemExit(
         "Unexpected Claude component discovery: "
         f"count={discovered_count}, components={discovered}"
     )
 PY
 
-echo "Claude plugin smoke test OK: /running-coach:coach-init and six cached skills discovered (isolated CLAUDE_CONFIG_DIR)"
+echo "Claude plugin smoke test OK: /running-coach:coach-init and eight cached skills discovered (isolated CLAUDE_CONFIG_DIR)"

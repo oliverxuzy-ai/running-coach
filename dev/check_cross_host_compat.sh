@@ -22,6 +22,11 @@ if codex.get("skills") != "./skills/":
     raise SystemExit("Codex manifest must point skills at ./skills/")
 if codex.get("mcpServers") and not (root / ".mcp.json").is_file():
     raise SystemExit("Codex manifest declares mcpServers but .mcp.json is absent")
+starter_prompts = codex.get("interface", {}).get("defaultPrompt", [])
+if not isinstance(starter_prompts, list) or len(starter_prompts) > 3:
+    raise SystemExit("Codex interface.defaultPrompt must contain at most three prompts")
+if any(not isinstance(prompt, str) or not prompt or len(prompt) > 128 for prompt in starter_prompts):
+    raise SystemExit("Codex starter prompts must be non-empty strings of at most 128 characters")
 
 entries = {item.get("name"): item for item in market.get("plugins", [])}
 entry = entries.get(claude["name"])
@@ -43,13 +48,80 @@ required = {
     "coach-init",
     "data-access",
     "fitness-model",
+    "generate-running-plan",
+    "recalibrate-running-paces",
     "training-analysis",
     "weekly-plan-gen",
     "weekly-retro",
 }
-missing = required - skills.keys()
-if missing:
-    raise SystemExit(f"missing shared skills: {sorted(missing)}")
+if set(skills) != required:
+    raise SystemExit(
+        "unexpected shared skill set: "
+        f"missing {sorted(required - skills.keys())}, "
+        f"extra {sorted(skills.keys() - required)}"
+    )
+
+for skill_name in ("generate-running-plan", "recalibrate-running-paces"):
+    agent_file = root / "skills" / skill_name / "agents/openai.yaml"
+    if not agent_file.is_file():
+        raise SystemExit(f"missing Codex agent metadata: {agent_file}")
+    expected_prompt_name = f"$running-coach:{skill_name}"
+    if expected_prompt_name not in agent_file.read_text():
+        raise SystemExit(
+            f"{skill_name} default prompt is not plugin-namespaced as "
+            f"{expected_prompt_name}"
+        )
+
+required_skill_files = {
+    "generate-running-plan": (
+        "scripts/audit.py",
+        "scripts/pace.py",
+        "scripts/plan.py",
+        "scripts/render_catalog.py",
+        "references/athlete-input.schema.json",
+        "references/workout-catalog.json",
+    ),
+    "recalibrate-running-paces": (
+        "scripts/apply_state.py",
+        "scripts/audit.py",
+        "scripts/calibrate.py",
+        "references/calibration-input.schema.json",
+        "references/calibration-output.schema.json",
+        "references/pace-state-template.json",
+        "references/pace-state.schema.json",
+    ),
+}
+for skill_name, relative_paths in required_skill_files.items():
+    for relative_path in relative_paths:
+        required_file = root / "skills" / skill_name / relative_path
+        if not required_file.is_file():
+            raise SystemExit(f"{skill_name} runtime contract is missing {relative_path}")
+
+pace_state_template_path = (
+    root
+    / "skills/recalibrate-running-paces/references/pace-state-template.json"
+)
+pace_state_template = json.loads(pace_state_template_path.read_text())
+if pace_state_template.get("schema_version") != "running-pace-state.v1":
+    raise SystemExit("pace-state template has an unexpected schema_version")
+if pace_state_template.get("revision") != 0:
+    raise SystemExit("pace-state template revision must initialize at 0")
+if pace_state_template.get("records") != []:
+    raise SystemExit("pace-state template records must initialize as an empty array")
+
+workspace_migration = (
+    root / "skills/coach-init/scripts/migrate_workspace.py"
+).read_text()
+for required_text in (
+    "PACE_STATE_TEMPLATE",
+    "recalibrate-running-paces",
+    "pace-state-template.json",
+):
+    if required_text not in workspace_migration:
+        raise SystemExit(
+            "coach-init migration does not explicitly reference "
+            f"the pace-state template through {required_text}"
+        )
 
 source_template_text = (root / "skills/coach-init/templates/data-sources-template.json").read_text()
 source_template = json.loads(source_template_text)

@@ -1,6 +1,6 @@
 # Training Load
 
-Current values live in the workspace file `athlete/profile.md`; treat every number there as a dated snapshot and check its effective date.
+Heart-rate baselines and capacity context live in `athlete/profile.md`; numerical hard-session pace prescriptions live in `athlete/pace-state.json`. Treat profile, plan, and retro values as dated snapshots.
 
 Load quantification methods. Load this file for session/weekly load, monotony & strain, CTL/ATL/TSB, ACWR questions, and load-progression checks.
 
@@ -10,7 +10,7 @@ One-unit rule: pick ONE load unit per analysis and state it. Options below; sRPE
 
 - Banister TRIMP (HR-only; right for treadmill/paceless runs): `TRIMP = minutes × ΔHR × 0.64·e^(1.92·ΔHR)` where `ΔHR = (avgHR − RHR)/(maxHR − RHR)`. Fetch current RHR/maxHR from `heart-rate-zones.md` at analysis time (do not hardcode the athlete's RHR/maxHR in outputs). Weakness: whole-session average — poor for intervals.
 - Edwards TRIMP (zone-weighted; right for intervals): `Σ (minutes in Zi × i)` for i = 1..5 using the HRR zone table.
-- rTSS (pace-based; right for outdoor steady/quality runs): `IF = GAP_speed ÷ threshold_speed`; `rTSS = (moving_seconds × GAP_speed × IF) ÷ (threshold_speed × 3600) × 100`. Threshold speed = the current pace anchor from the newest completed week's retro checklist (see `heart-rate-zones.md`) — never a remembered value.
+- rTSS (pace-based; right for outdoor steady/quality runs): `IF = GAP_speed ÷ threshold_speed`; `rTSS = (moving_seconds × GAP_speed × IF) ÷ (threshold_speed × 3600) × 100`. Threshold speed = the matching active validated outdoor threshold prescription in `athlete/pace-state.json` (see `heart-rate-zones.md`). If no such entry exists, do not compute pace-based rTSS; use another declared load unit instead.
 - sRPE: ask the user for RPE 0-10 (~30 min post-session); `load = RPE × minutes`. Use for strength days and any session with unreliable HR/pace. When the user hasn't given RPE, say so rather than inventing one.
 - Whoop day strain is acceptable as a convenience daily unit but is proprietary; don't mix it with the units above in one computation.
 

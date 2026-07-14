@@ -59,6 +59,7 @@ def test_copies_existing_claude_instructions_and_creates_unprobed_state(tmp_path
     assert set(result["created"]) == {
         "AGENTS.md",
         "athlete/data-sources.json",
+        "athlete/pace-state.json",
     }
 
 
@@ -99,6 +100,15 @@ def test_existing_provider_state_is_never_overwritten(tmp_path):
     assert digest(state_path) == before
 
 
+def test_existing_pace_state_is_never_overwritten(tmp_path):
+    root = workspace(tmp_path, claude="same\n", agents="same\n")
+    state_path = root / "athlete" / "pace-state.json"
+    state_path.write_text('{"legacy": true}\n', encoding="utf-8")
+    before = digest(state_path)
+    migrate_workspace(root)
+    assert digest(state_path) == before
+
+
 def test_existing_cache_is_preserved_without_inspection_or_changes(tmp_path):
     root = workspace(tmp_path, claude="same\n", agents="same\n")
     cache = root / "athlete" / "cache"
@@ -119,6 +129,7 @@ def test_dry_run_writes_nothing(tmp_path):
     assert "AGENTS.md" in result["created"]
     assert not (root / "AGENTS.md").exists()
     assert not (root / "athlete" / "data-sources.json").exists()
+    assert not (root / "athlete" / "pace-state.json").exists()
     assert not (root / "athlete" / "cache").exists()
 
 
@@ -137,6 +148,7 @@ def test_concurrent_file_creation_is_never_overwritten(tmp_path, monkeypatch):
         migrate_workspace(root)
     assert (root / "AGENTS.md").read_text(encoding="utf-8") == "created concurrently\n"
     assert not (root / "athlete" / "data-sources.json").exists()
+    assert not (root / "athlete" / "pace-state.json").exists()
 
 
 def test_requires_existing_profile(tmp_path):

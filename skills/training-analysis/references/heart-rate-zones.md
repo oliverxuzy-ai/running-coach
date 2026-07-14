@@ -19,6 +19,6 @@ Current values live in the workspace file `athlete/profile.md`; treat every numb
 
 ## Threshold Anchors
 
-- LTHR (functional threshold HR) and the threshold pace anchor live in `athlete/profile.md` — LTHR as a physiological LT2 landmark, never a hard tempo ceiling.
-- The threshold PACE anchor is deliberately a pointer: it moves with every threshold block. At analysis time fetch the most recent calibration from the newest completed week's retro checklist; never reuse a remembered value.
-- Re-anchor after any threshold block, race, or time trial; prefer the newest field evidence.
+- LTHR (functional threshold HR) lives in `athlete/profile.md` as a physiological LT2 landmark, never a hard tempo ceiling. Keep heart-rate re-baselining separate from running-pace calibration.
+- The active numerical threshold prescription lives in `athlete/pace-state.json`, keyed by domain and surface. A threshold pace shown in the profile, plan, or retro is a dated display snapshot/evidence pointer, never the source of truth.
+- After a threshold block, race, or time trial, prepare exact same-domain evidence and invoke `recalibrate-running-paces`. A new capability result opens a review; it does not automatically activate a faster workout prescription or update unrelated pace domains.

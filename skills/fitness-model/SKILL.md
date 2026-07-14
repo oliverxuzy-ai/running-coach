@@ -80,6 +80,11 @@ the affected anchors in `model/params.json` — the single source of truth; the 
 read it and hold no literals — refresh `meta.calibrated` / `meta.notes`, and rerun the
 generator.
 
+The same race or time trial may independently trigger `recalibrate-running-paces`.
+Keep the decisions separate: a fitness-history point can update this forecast without
+activating a hard-session pace, and this model's probability or goal projection is
+never a current-ability prescription.
+
 ## Dashboard refresh
 
 Build `dashboard/data/dashboard-data.json` per the contract (keys: `generated`,

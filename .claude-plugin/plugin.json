@@ -1,6 +1,6 @@
 {
   "name": "running-coach",
-  "version": "0.2.0",
-  "description": "Evidence-led running coach with selectable Garmin, Strava, and WHOOP data providers, training analysis, weekly retros, plan generation, and fitness forecasting.",
+  "version": "0.3.0",
+  "description": "Evidence-led running coach with selectable Garmin, Strava, and WHOOP providers, full 12-week plan generation, pace recalibration, weekly coaching, and fitness forecasting.",
   "author": { "name": "Oliver Xu" }
 }

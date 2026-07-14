@@ -1,0 +1,4 @@
+interface:
+  display_name: "完整 12 周跑步计划"
+  short_description: "根据明确确认的约束，从训练库一次性构建完整十二周计划"
+  default_prompt: "使用 $running-coach:generate-running-plan 向我补问并确认本次计划所需的额外输入，然后一次性生成完整的 Week 1–12 跑步计划。"

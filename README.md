@@ -9,7 +9,9 @@ Garmin -------- activity and/or recovery primary ----------+
 Strava -------- activity primary --------------------------+--> provider layer
 WHOOP --------- recovery primary --------------------------+         |
                                                                     v
-                  analysis -> weekly retrospective -> next-week plan
+           analysis + weekly retrospective -> pace recalibration -> next-week plan
+
+explicit 12-week request + extra athlete inputs -> complete Week 1-12 plan
 ```
 
 The provider layer handles authentication discovery, capability checks,
@@ -18,6 +20,19 @@ formulas and decision rules remain provider-independent.
 
 The plugin contains the methods, scripts, and templates. Personal runs,
 recovery data, profiles, plans, and notes stay in a separate athlete workspace.
+
+Its eight shared skills have deliberately separate responsibilities:
+
+| Skill | Responsibility |
+| --- | --- |
+| `coach-init` | Set up or migrate an athlete workspace and verify selected providers. |
+| `data-access` | Route and normalize activity and recovery evidence from the selected primaries. |
+| `training-analysis` | Analyze workouts, readiness, load, race evidence, and training response. |
+| `recalibrate-running-paces` | Maintain evidence-gated hard-session pace states and validation handoffs. |
+| `weekly-retro` | Reconcile the completed week against the plan. |
+| `weekly-plan-gen` | Generate the next executable week from current evidence. |
+| `generate-running-plan` | On explicit request, build one complete Week 1-12 plan from the training library. |
+| `fitness-model` | Calibrate and refresh the fitness forecast and dashboard. |
 
 ## Choose your setup
 
@@ -228,6 +243,43 @@ To preview the filesystem-only part before opening either host:
 python3 skills/coach-init/scripts/migrate_workspace.py /path/to/athlete-workspace --dry-run
 ```
 
+## Generate a complete 12-week plan
+
+`generate-running-plan` is an independent, explicitly invoked skill. It does
+not replace `coach-init`, run automatically during onboarding, or participate
+in the weekly rolling loop. Use it when you want one coherent plan that defines
+all of Week 1 through Week 12 from the bundled training library.
+
+Invoke it in an athlete workspace with natural language, or use the matching
+host entry point:
+
+```text
+Codex:       $running-coach:generate-running-plan
+Claude Code: /running-coach:generate-running-plan
+```
+
+The skill asks for information beyond the normal workspace profile before it
+generates anything. Expect to confirm:
+
+- the plan start date, primary goal or optional race, confirmation that a
+  complete 12-week artifact is wanted, and current health/safety status;
+- each of the last four weeks' running volume and hard-session count, plus the
+  longest run in the last 30 days;
+- current and desired runs per week, available training days, and hard-session
+  spacing constraints;
+- a stable weekly-volume target, per-session distance limits, and plan
+  difficulty preference;
+- conversational running guidance, current validated hard-session pace
+  anchors, and representative recent workout tolerance; and
+- any current pain, illness, injury history, or other constraints that should
+  narrow the plan.
+
+Missing safety-critical inputs are requested rather than inferred. The skill
+then selects and scales workouts, closes weekly distance, and audits the full
+Week 1-12 result for volume, intensity, recovery spacing, deload, and taper
+constraints. Later weekly retrospectives do not silently rewrite this
+12-week artifact; use `weekly-plan-gen` for rolling next-week decisions.
+
 ## Provider behavior
 
 - Activity history comes from exactly one user-selected primary: Garmin or
@@ -259,12 +311,20 @@ run, ask for training and recovery analysis. At the end of the week, run the
 weekly retrospective and then generate the next plan:
 
 ```text
-weekly-retro -> weekly-plan-gen
+weekly-retro -> [recalibrate-running-paces when applicable] -> weekly-plan-gen
 ```
 
 The coaching methods still use the same heart-rate, threshold, load,
 readiness, progression, and forecast rules; the provider layer only supplies
 canonical evidence.
+
+`recalibrate-running-paces` is the pace-state gate inside this rolling flow.
+Training analysis and weekly retrospectives supply comparable benchmark and
+same-domain workout evidence; the state machine decides whether a hard-session
+pace is held, tested provisionally, validated, rolled back, or marked stale.
+Only its ready handoff may enter an ordinary next-week plan. A provisional pace
+is limited to its named validation workout and never spreads across the
+12-week plan or other pace domains.
 
 ## Data and privacy
 

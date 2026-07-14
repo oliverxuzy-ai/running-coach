@@ -34,6 +34,8 @@ expected_names = {
     "running-coach:coach-init",
     "running-coach:data-access",
     "running-coach:fitness-model",
+    "running-coach:generate-running-plan",
+    "running-coach:recalibrate-running-paces",
     "running-coach:training-analysis",
     "running-coach:weekly-plan-gen",
     "running-coach:weekly-retro",
@@ -121,16 +123,23 @@ try:
             f"expected {sorted(expected_names)}, got {sorted(plugin_skills)}"
         )
 
-    default_prompt = (
-        plugin_skills["running-coach:data-access"]
-        .get("interface", {})
-        .get("defaultPrompt", "")
-    )
-    if "$running-coach:data-access" not in default_prompt:
-        raise SystemExit(
-            "Installed data-access default prompt is not plugin-namespaced: "
-            f"{default_prompt!r}"
+    for skill_name in (
+        "data-access",
+        "generate-running-plan",
+        "recalibrate-running-paces",
+    ):
+        installed_name = f"running-coach:{skill_name}"
+        default_prompt = (
+            plugin_skills[installed_name]
+            .get("interface", {})
+            .get("defaultPrompt", "")
         )
+        expected_prompt_name = f"$running-coach:{skill_name}"
+        if expected_prompt_name not in default_prompt:
+            raise SystemExit(
+                f"Installed {skill_name} default prompt is not plugin-namespaced: "
+                f"{default_prompt!r}"
+            )
 
     for name, item in plugin_skills.items():
         skill_path = pathlib.Path(item["path"]).resolve()
@@ -146,4 +155,4 @@ finally:
             process.wait(timeout=5)
 PY
 
-echo "Codex plugin smoke test OK: six cached skills loaded (isolated CODEX_HOME)"
+echo "Codex plugin smoke test OK: eight cached skills loaded (isolated CODEX_HOME)"

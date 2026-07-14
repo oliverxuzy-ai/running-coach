@@ -13,7 +13,7 @@ Choose one primary scenario from the plan. If there is no plan, infer it from th
 
 ## Tempo / Threshold
 
-- Isolate the continuous tempo block or work reps; compare pace/power and HR with the current threshold anchors.
+- Isolate the continuous tempo block or work reps; compare HR with the profile's current LTHR and compare pace only with the matching active validated threshold/surface prescription in `athlete/pace-state.json`.
 - Report HR rise at comparable pace/power and EF direction across the main set. Do not call passive late drift above LTHR a discipline failure when prescribed work is held.
 - Compare first versus final third for pace/power stability; add cadence/form stability only when provider evidence supports it.
 - Report threshold dwell and whether the athlete accumulated the intended duration without an early overshoot or late collapse.
@@ -35,7 +35,7 @@ Choose one primary scenario from the plan. If there is no plan, infer it from th
 
 ## Race / Field Test
 
-- Establish the test protocol, target, course, and whether the effort was sufficiently maximal before using it to recalibrate threshold or predict a race.
+- Establish the test protocol, target, course, and whether the effort was sufficiently maximal before using it as `recalibrate-running-paces` evidence or predicting a race. Preserve its exact capability domain; do not directly rewrite threshold or another prescription.
 - Report split strategy, late fade/kick, achieved versus target result, and confidence in the measurement.
 - Route prediction and re-anchoring details to `race-prediction.md`; do not duplicate its formulas here.
 

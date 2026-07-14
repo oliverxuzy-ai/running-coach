@@ -1,15 +1,36 @@
 # End-to-End Verification
 
-Status: **PARTIAL**. Static contracts, deterministic single-primary Garmin/Strava
-tests, privacy checks, both plugin formats, and isolated installs pass.
-Live-account replay and a real cold start remain open because this repository
-deliberately contains no athlete account or export data. WHOOP-specific local
-installation and acceptance are deferred at the user's request.
+Status: **PARTIAL**. The version 0.3.0 eight-skill integration passes its
+updated static contracts, complete repository test suite, installer harness,
+and both isolated host installs. Live-account replay and a real cold start
+remain open because this repository deliberately contains no athlete account
+or export data.
+WHOOP-specific local installation and acceptance are deferred at the user's
+request.
 
 This log never records athlete data, OAuth secrets, tokens, provider response
 bodies, or copied training history. Record only aggregate pass/fail results.
 
-## Completed checks
+## Version 0.3.0 integration checks
+
+Do not infer a pass from the 0.2.0 baseline. Record each updated check only
+after running it against the eight-skill tree.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| JSON, shell, and diff hygiene | PASS | Both plugin manifests and the Claude marketplace parse as JSON; the updated cross-host and smoke-test scripts pass `bash -n`; `git diff --check` passes. |
+| Exact eight-skill cross-host contract | PASS | `dev/check_cross_host_compat.sh` reports aligned version 0.3.0 manifests and exactly eight shared skills; it also checks both new prompt namespaces and runtime files, the initial pace-state JSON shape, the coach-init pace-state migration link, and the existing provider contracts. |
+| Plugin and skill validators | PASS | The Codex plugin-creator validator accepts the 0.3.0 manifest and eight-skill tree; `claude plugin validate .` accepts the Claude marketplace and manifest; skill-creator validation accepts both new skills; their bundle audits pass 1,613 and 93 checks respectively. |
+| Command namespace | PASS | `dev/check_plugin_command_namespace.sh` still accepts the documented namespaced onboarding entries. The cross-host check separately enforces the two new Codex prompt namespaces. |
+| Installer isolated harness | PASS | `dev/test_installer.sh` passes 58 assertions without touching normal user configuration. |
+| Claude isolated install | PASS | `dev/smoke_test_claude_plugin.sh` discovers eight cached skills plus the legacy `coach-init` command under an isolated `CLAUDE_CONFIG_DIR`. |
+| Codex isolated install | PASS | `dev/smoke_test_codex_plugin.sh` loads all eight cached skills and the two new namespaced prompts under an isolated `CODEX_HOME`. |
+| Full unit and privacy suite | PASS | The declared development requirements complete 175 tests; `dev/check_no_personal_data.sh` passes; no generated files remain in either new skill bundle. |
+
+## Version 0.2.0 baseline checks
+
+These results describe the last accepted six-skill baseline. They remain useful
+regression evidence but do not validate the 0.3.0 integration.
 
 | Check | Result | Evidence |
 | --- | --- | --- |

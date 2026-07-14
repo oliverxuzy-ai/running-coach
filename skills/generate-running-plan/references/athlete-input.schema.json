@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "athlete-input.schema.json",
+  "title": "Standalone complete 12-week running plan input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planning_preferences",
+    "stable_weekly_distance",
+    "unit",
+    "desired_runs_per_week",
+    "current_runs_per_week",
+    "session_caps",
+    "requested_hard_sessions_per_week",
+    "effort",
+    "recent_training",
+    "availability",
+    "race",
+    "paces",
+    "hard_history",
+    "readiness"
+  ],
+  "$defs": {
+    "weekday": {
+      "enum": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    },
+    "nullableDate": {"type": ["string", "null"], "format": "date"}
+  },
+  "properties": {
+    "planning_preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full_12_week_plan_requested",
+        "primary_goal",
+        "plan_start_date",
+        "schedule_mode",
+        "load_constraints_confirmed",
+        "recent_quality_history_confirmed"
+      ],
+      "properties": {
+        "full_12_week_plan_requested": {"const": true},
+        "primary_goal": {"type": "string", "minLength": 1},
+        "plan_start_date": {"type": "string", "format": "date"},
+        "schedule_mode": {"enum": ["role_based", "weekday_scheduled"]},
+        "load_constraints_confirmed": {"const": true},
+        "recent_quality_history_confirmed": {"const": true}
+      }
+    },
+    "stable_weekly_distance": {"type": "number", "exclusiveMinimum": 0},
+    "unit": {"enum": ["km", "mile"]},
+    "desired_runs_per_week": {"type": "integer", "minimum": 2, "maximum": 7},
+    "current_runs_per_week": {"type": "integer", "minimum": 0, "maximum": 7},
+    "session_caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conversational_run", "long_run", "hard_session"],
+      "properties": {
+        "conversational_run": {"type": "number", "exclusiveMinimum": 0},
+        "long_run": {"type": "number", "exclusiveMinimum": 0},
+        "hard_session": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "requested_hard_sessions_per_week": {"type": "integer", "minimum": 0, "maximum": 3},
+    "effort": {"enum": ["easy", "medium", "hard"]},
+    "recent_training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_4_weeks_distance",
+        "last_4_weeks_hard_sessions",
+        "longest_single_run_last_30_days",
+        "continuous_running_weeks",
+        "recent_hard_sessions_per_week"
+      ],
+      "properties": {
+        "last_4_weeks_distance": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "number", "minimum": 0}
+        },
+        "last_4_weeks_minutes": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "number", "minimum": 0}
+        },
+        "last_4_weeks_hard_sessions": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "integer", "minimum": 0, "maximum": 2}
+        },
+        "longest_single_run_last_30_days": {"type": "number", "exclusiveMinimum": 0},
+        "continuous_running_weeks": {"type": "integer", "minimum": 0},
+        "recent_hard_sessions_per_week": {"type": "integer", "minimum": 0, "maximum": 2}
+      }
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferred_long_run_day", "runnable_days"],
+      "properties": {
+        "preferred_long_run_day": {
+          "anyOf": [{"$ref": "#/$defs/weekday"}, {"type": "null"}]
+        },
+        "runnable_days": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/weekday"}
+            },
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exists", "distance_km", "date", "plan_week"],
+      "properties": {
+        "exists": {"type": "boolean"},
+        "distance_km": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "date": {"$ref": "#/$defs/nullableDate"},
+        "plan_week": {"type": ["integer", "null"], "minimum": 1, "maximum": 12}
+      }
+    },
+    "paces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchors_confirmed",
+        "pace_3k",
+        "pace_5k",
+        "pace_10k",
+        "pace_lt",
+        "pace_hm",
+        "source_dates",
+        "source_methods"
+      ],
+      "properties": {
+        "anchors_confirmed": {"const": true},
+        "pace_3k": {"type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-5][0-9]/(km|mile)$"},
+        "pace_5k": {"type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-5][0-9]/(km|mile)$"},
+        "pace_10k": {"type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-5][0-9]/(km|mile)$"},
+        "pace_lt": {"type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-5][0-9]/(km|mile)$"},
+        "pace_hm": {"type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-5][0-9]/(km|mile)$"},
+        "source_dates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pace_3k", "pace_5k", "pace_10k", "pace_lt", "pace_hm"],
+          "properties": {
+            "pace_3k": {"$ref": "#/$defs/nullableDate"},
+            "pace_5k": {"$ref": "#/$defs/nullableDate"},
+            "pace_10k": {"$ref": "#/$defs/nullableDate"},
+            "pace_lt": {"$ref": "#/$defs/nullableDate"},
+            "pace_hm": {"$ref": "#/$defs/nullableDate"}
+          }
+        },
+        "source_methods": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pace_3k", "pace_5k", "pace_10k", "pace_lt", "pace_hm"],
+          "properties": {
+            "pace_3k": {"enum": ["race", "standardized_tt", "repeated_training", "device", null]},
+            "pace_5k": {"enum": ["race", "standardized_tt", "repeated_training", "device", null]},
+            "pace_10k": {"enum": ["race", "standardized_tt", "repeated_training", "estimate", null]},
+            "pace_lt": {"enum": ["lab", "standardized_30min_tt", "repeated_training", "device", null]},
+            "pace_hm": {"enum": ["race", "repeated_race_pace_blocks", "estimate", null]}
+          }
+        }
+      }
+    },
+    "hard_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dose_family", "work_minutes", "total_distance", "completed", "session_rpe_cr10", "recovered_within_48h"],
+        "properties": {
+          "dose_family": {
+            "enum": ["short_repetition", "long_interval", "mixed_interval", "continuous_threshold", "threshold_repetition", "pace_10k", "pace_hm"]
+          },
+          "work_minutes": {"type": "number", "exclusiveMinimum": 0},
+          "total_distance": {"type": "number", "exclusiveMinimum": 0},
+          "completed": {"type": "boolean"},
+          "session_rpe_cr10": {"type": "number", "minimum": 0, "maximum": 10},
+          "recovered_within_48h": {"type": "boolean"}
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answers_confirmed",
+        "current_pain_changes_gait",
+        "returning_from_injury",
+        "current_systemic_illness",
+        "chest_pain",
+        "fainting",
+        "unusual_breathlessness",
+        "historical_injury_without_current_symptoms"
+      ],
+      "properties": {
+        "answers_confirmed": {"const": true},
+        "current_pain_changes_gait": {"type": "boolean"},
+        "returning_from_injury": {"type": "boolean"},
+        "current_systemic_illness": {"type": "boolean"},
+        "chest_pain": {"type": "boolean"},
+        "fainting": {"type": "boolean"},
+        "unusual_breathlessness": {"type": "boolean"},
+        "historical_injury_without_current_symptoms": {"type": "boolean"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "planning_preferences": {
+            "properties": {"schedule_mode": {"const": "weekday_scheduled"}}
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "availability": {
+            "properties": {
+              "runnable_days": {"type": "array", "minItems": 2}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "race": {"properties": {"exists": {"const": true}}}
+        }
+      },
+      "then": {
+        "properties": {
+          "race": {
+            "properties": {"distance_km": {"type": "number", "exclusiveMinimum": 0}},
+            "anyOf": [
+              {"properties": {"date": {"type": "string", "format": "date"}}},
+              {"properties": {"plan_week": {"type": "integer", "minimum": 1, "maximum": 12}}}
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
