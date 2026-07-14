@@ -10,6 +10,9 @@ description: Analyze running records from the selected Garmin or Strava activity
 1. Read `athlete/profile.md`, `athlete/quirks.md`, and `athlete/data-sources.json` first. If the profile exists but `data-sources.json` does not, invoke `coach-init` in infra migration mode to add provider state without changing the profile or coaching values, then resume. Resolve relative dates in the profile's timezone. Produce user-facing output in the profile's language.
 2. Find the matching weekly plan in `plan/week-*.md` when the question references planned training.
 3. Load only the references needed for the task:
+   - Shared report shape and evidence requirements: `references/reporting-standards.md`
+   - Workout-type-specific checks: `references/scenario-checklists.md`
+   - Garmin/Strava analysis routing and provider-specific metrics: `references/provider-analysis.md`
    - Heart-rate zones and workout intensity: `references/heart-rate-zones.md`
    - Data access routing, availability limits, and provider-failure playbooks: `references/data-sources.md` plus the `data-access` skill
    - Morning readiness gate, fatigue, overtraining, niggles: `references/overtraining.md`
@@ -19,13 +22,15 @@ description: Analyze running records from the selected Garmin or Strava activity
    - In-run fueling, hydration, weight-cut/energy-availability: `references/fueling.md`
    - Run time window, GPS location, hourly weather, heat acclimation: `references/weather-context.md`
    - Margin / relative intensity (LSD and weekly reviews ONLY): `references/margin-relative-intensity.md`
-4. Use `data-access` to pull the most detailed verified normalized workout data from `routing.activity_primary` before concluding. Never query an enabled non-primary provider to supplement or replace it:
+4. Use `data-access` to pull the most detailed verified normalized workout data from `routing.activity_primary` before concluding. The selected primary automatically chooses the provider analysis path in `references/provider-analysis.md`; do not ask the user to choose an analysis style. Never query an enabled non-primary provider to supplement or replace it:
    - Activity details for distance, pace, heart rate, power, elevation, calories, and gear.
    - Laps or planned repetitions for segment-by-segment execution quality. Use canonical `start_local`; when Strava is primary and its summary timezone is unreliable, use lap 1 `start_date_local`.
    - Streams when needed for HR drift, pace stability, power stability, late-workout fade, or rep verification (lap keys undercount reps — count from the HR stream).
    - For outdoor runs being compared across dates, or with unexplained HR/pace behavior: the run's time window, `latlng` location, and hourly weather per `references/weather-context.md`.
-5. Compare execution against the plan, HR zones, and recovery state.
-6. Report the conclusion with evidence, not just whole-run averages.
+5. Establish the intended workout from the matching plan. If no plan exists, infer the most likely scenario from the activity structure and label it as inferred.
+6. Run the shared scenario checklist, then the selected provider's analysis path. Provider differences change the available evidence, not the report's coaching framework.
+7. Compare execution against the plan, HR zones, and recovery state.
+8. Produce the shared report and always finish with the Coach Summary in `references/reporting-standards.md`.
 
 For full weekly retrospectives use the `weekly-retro` skill (it drives this skill for per-run drilldowns); for generating next week's plan use `weekly-plan-gen`.
 
@@ -40,13 +45,7 @@ When the user asks about today's recovery or readiness ("check today's recovery"
 
 ## Reporting Standards
 
-- For workouts with reps or laps, include a per-segment table with pace, HR, power when available, and whether the segment met intent.
-- For easy and LSD runs, explicitly check whether average HR stayed in Z2 and whether late drift entered Z3.
-- When analyzing an LSD or compiling a weekly review, add EF + decoupling (`references/derived-metrics.md`) and the margin / relative-intensity read (`references/margin-relative-intensity.md`); non-LSD daily single-run reports (easy runs, intervals) skip them.
-- For VO2max and threshold work, distinguish intended hard-segment HR from warmup, cooldown, and recovery intervals, and report dwell seconds (≥ LTHR−2 / > LTHR, from the profile) per `references/derived-metrics.md`.
-- For recovery decisions, compare RHR and HRV against the selected provider's own continuous device history, not cross-device absolute values or a spliced Garmin/WHOOP series.
-- For cross-run comparisons, report each run's actual start time, location, and hourly weather window (apparent temperature, humidity, wind), state how much of any gap weather plausibly explains, and note the heat-acclimation state when runs are weeks apart.
-- If data is incomplete, state what was checked and what remains uncertain.
+Use `references/reporting-standards.md` for every completed-run analysis and `references/scenario-checklists.md` for the identified workout type. These standards apply identically whether Garmin or Strava is primary; provider-specific sections appear only when their required fields are verified.
 
 ## Quirk accrual
 
